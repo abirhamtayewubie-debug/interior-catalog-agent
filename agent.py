@@ -589,6 +589,90 @@ def collect_mohd(sup: dict, slots: list["Slot"], fetcher: Fetcher) -> list[Produ
     return out
 
 
+# ----------------------------------------------------------------------------
+# PrestaShop listing pages (e.g. Tomassini's ex-display "offers")
+# ----------------------------------------------------------------------------
+
+def _ps_text(fragment: str) -> str:
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", fragment)).split())
+
+
+def parse_prestashop_listing(page: str, sup: dict) -> list[Product]:
+    """Reads the product cards (article.product-miniature) of a PrestaShop listing page."""
+    out = []
+    starts = [m.start() for m in re.finditer(r'<article[^>]*data-id-product="', page)]
+    for i, a in enumerate(starts):
+        card = page[a: starts[i + 1] if i + 1 < len(starts) else len(page)]
+        pid = re.search(r'data-id-product="(\d+)"', card).group(1)
+        link = re.search(r'<h3[^>]*product-title[^>]*>(.*?)</h3>', card, re.S)
+        if not link:
+            continue
+        anchors = re.findall(r'<a href="([^"]+)"[^>]*>(.*?)</a>', link.group(1), re.S)
+        if not anchors:
+            continue
+        url, name = anchors[-1][0], _ps_text(anchors[-1][1])
+        brand = _ps_text(anchors[0][1]) if len(anchors) > 1 else ""
+        img = re.search(r'data-full-size-image-url="([^"]+)"', card) or re.search(r'data-src="([^"]+)"', card)
+        price = re.search(r'class="product-price"\s+content="([\d.]+)"', card)
+        regular = re.search(r'class="regular-price[^"]*">\s*([^<]+)<', card)
+        cat = re.search(r'class="product-category-name[^"]*">(.*?)</div>', card, re.S)
+        short = re.search(r'class="product-description-short[^"]*">(.*?)</div>', card, re.S)
+        flags = [_ps_text(f) for f in re.findall(r'<(?:li|div) class="(?:product-flag|flag-producta)[^"]*">(.*?)</', card, re.S)]
+        desc = _ps_text(short.group(1)) if short else ""
+        if regular:
+            desc = f"Was {regular.group(1).strip()}. " + desc
+        title = f"{name} - {brand}" if brand and brand.lower() not in name.lower() else name
+        out.append(Product(
+            supplier=sup["name"], id=pid, title=title, url=url,
+            image_url=img.group(1) if img else "",
+            price=float(price.group(1)) if price else None, currency=sup.get("currency", "EUR"),
+            description=desc, product_type=_ps_text(cat.group(1)) if cat else "",
+            tags=[t for t in [brand] + flags if t]))
+    return out
+
+
+def collect_prestashop(sup: dict, slots: list[Slot], fetcher: Fetcher) -> list[Product]:
+    """Reads every page of `listing_urls` (e.g. the offers), plus the first `category_pages`
+    pages of each category that `category_map` gives for the items in the brief."""
+    out: dict[str, Product] = {}
+
+    def read(listing: str, pages: int, query: str | None = None) -> None:
+        for n in range(1, pages + 1):
+            url = listing if n == 1 else f"{listing}{'&' if '?' in listing else '?'}page={n}"
+            try:
+                got = parse_prestashop_listing(fetcher.get(url), sup)
+            except Exception as e:
+                print(f"   ! {url}: {e}")
+                return
+            seen_before = all(p.id in out for p in got)
+            for p in got:
+                p = out.setdefault(p.id, p)
+                if query and query not in p.source_queries:
+                    p.source_queries.append(query)
+            if len(got) < 24 or (n > 1 and seen_before):   # last page reached
+                return
+
+    for listing in sup.get("listing_urls", []):
+        read(listing, sup.get("max_pages", 30))
+    base = sup["base_url"].rstrip("/") + "/" + sup.get("lang", "en").strip("/") + "/"
+    cmap = sup.get("category_map", {})
+    paths_for: dict[str, set[str]] = {}
+    for s in slots:   # tag with the slot's query, which is what prefilter() matches on
+        for path in cmap.get(s.item, cmap.get(s.query, [])):
+            paths_for.setdefault(path, set()).add(s.query)
+    for path, queries in sorted(paths_for.items()):
+        for q in sorted(queries):
+            read(base + path, sup.get("category_pages", 2), q)
+    items = list(out.values())
+    skip = [t.lower() for t in sup.get("exclude_types", [])]
+    if skip:
+        items = [p for p in items if not any(t in (p.product_type + " " + p.title).lower() for t in skip)]
+    brands = {b.lower() for b in sup.get("brands_only", [])}
+    if brands:
+        items = [p for p in items if p.tags and p.tags[0].lower() in brands]
+    return items
+
+
 def collect_all(suppliers: list[dict], slots: list[Slot], fetcher: Fetcher) -> list[Product]:
     queries = sorted({s.query for s in slots})  # same search shared by every room
     products: list[Product] = []
@@ -596,6 +680,8 @@ def collect_all(suppliers: list[dict], slots: list[Slot], fetcher: Fetcher) -> l
         if not sup.get("enabled", True):
             continue
         print(f"-> {sup['name']} ({sup['type']})")
+        default_delay = fetcher.delay
+        fetcher.delay = max(default_delay, sup.get("delay", 0))  # a site's own crawl-delay
         try:
             if sup["type"] == "shopify":
                 got = collect_shopify(sup, fetcher)
@@ -603,12 +689,16 @@ def collect_all(suppliers: list[dict], slots: list[Slot], fetcher: Fetcher) -> l
                 got = collect_jsonld(sup, queries, fetcher)
             elif sup["type"] == "mohd":
                 got = collect_mohd(sup, slots, fetcher)
+            elif sup["type"] == "prestashop":
+                got = collect_prestashop(sup, slots, fetcher)
             else:
                 print(f"   ! unknown supplier type {sup['type']}")
                 continue
         except Exception as e:
             print(f"   ! failed: {e}")
             continue
+        finally:
+            fetcher.delay = default_delay
         print(f"   {len(got)} products")
         products.extend(got)
     # the same product can come back from several searches
@@ -1032,6 +1122,105 @@ def curate_rooms(selection: dict[str, list[Product]], slots: list[Slot], brief: 
     return notes
 
 
+# ----------------------------------------------------------------------------
+# Manual / chat selection: export candidates for a designer (or Claude in chat)
+# to review, then load their judgments instead of calling the API.
+# ----------------------------------------------------------------------------
+
+def export_candidates(by_slot: dict[str, list[Product]], slots: list[Slot], out: Path, folder: Path) -> None:
+    """Writes candidates.json and one contact sheet (PNG) per room and category."""
+    folder.mkdir(parents=True, exist_ok=True)
+    data = {}
+    for s in slots:
+        data[s.key] = [{"n": i, "id": p.id, "supplier": p.supplier, "title": p.title, "price": p.price,
+                        "currency": p.currency, "url": p.url, "image": p.local_image,
+                        "description": p.description[:400]}
+                       for i, p in enumerate(by_slot.get(s.key, [])[: s.ai_candidates])]
+    (folder / "candidates.json").write_text(json.dumps(data, indent=2, ensure_ascii=False))
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+    except ImportError:
+        print("   (install Pillow to also get contact sheets: pip install pillow)")
+        return
+    try:
+        font = ImageFont.truetype("DejaVuSans.ttf", 13)
+        bold = ImageFont.truetype("DejaVuSans-Bold.ttf", 15)
+    except OSError:
+        font = bold = ImageFont.load_default()
+    import textwrap
+    thumb, cols, pad, cap = 200, 6, 10, 50
+    for room in dict.fromkeys(s.room for s in slots):
+        for cat in CATEGORIES:
+            rs = [s for s in slots if s.room == room and s.category == cat and by_slot.get(s.key)]
+            if not rs:
+                continue
+            # each item: a title line, then rows of `cols` thumbnails with a 3-line caption
+            heights = [24 + -(-min(len(by_slot[s.key]), s.ai_candidates) // cols) * (thumb + cap + pad) for s in rs]
+            sheet = Image.new("RGB", (pad + cols * (thumb + pad), pad + sum(heights) + pad * len(rs)), "white")
+            d = ImageDraw.Draw(sheet)
+            y = pad
+            for s, h in zip(rs, heights):
+                d.text((pad, y), f"{s.item}  ({s.requirements or 'no requirements'})"[:110], fill="black", font=bold)
+                for i, p in enumerate(by_slot[s.key][: s.ai_candidates]):
+                    x = pad + (i % cols) * (thumb + pad)
+                    ty = y + 24 + (i // cols) * (thumb + cap + pad)
+                    try:
+                        im = Image.open(out / p.local_image).convert("RGB") if p.local_image else None
+                    except Exception:
+                        im = None
+                    if im:
+                        im.thumbnail((thumb, thumb))
+                        sheet.paste(im, (x + (thumb - im.width) // 2, ty + (thumb - im.height) // 2))
+                    d.rectangle([x, ty, x + thumb, ty + thumb], outline="#bbbbbb")
+                    d.text((x + 4, ty + 4), str(i), fill="red", font=bold)
+                    price = f"{p.price:,.0f} {p.currency}" if p.price else "price n/a"
+                    lines = textwrap.wrap(p.title, 28)[:2]
+                    for k, line in enumerate(lines):
+                        d.text((x, ty + thumb + 2 + 15 * k), line, fill="black", font=font)
+                    d.text((x, ty + thumb + 32), price, fill="#444444", font=font)
+                y += h + pad
+            sheet.save(folder / f"{_slug(room)}--{_slug(cat)}.png")
+    print(f"   candidates + contact sheets -> {folder}")
+
+
+def apply_judgments(by_slot: dict[str, list[Product]], slots: list[Slot], judg: dict) -> dict:
+    """judgments.json format:
+    {"items": {"<room> | <category> | <item>": [{"id": "..", "score": 8.5, "reason": ".."}]},
+     "rooms": {"<room>": {"summary": "..", "palette": [{"name","hex","role"}],
+                          "picks": {"<item>": {"id": "..", "note": ".."}}}}}
+    Candidates without a judgment are dropped (they were reviewed and not chosen)."""
+    for s in slots:
+        if s.key not in judg.get("items", {}):
+            continue   # not reviewed: keep the keyword ranking
+        js = {str(j["id"]): j for j in judg["items"][s.key]}   # an empty list rejects them all
+        kept = []
+        for p in by_slot.get(s.key, []):
+            j = js.get(str(p.id))
+            if j:
+                p.ai_score, p.reason = float(j["score"]), j.get("reason", "")
+                kept.append(p)
+        by_slot[s.key] = sorted(kept, key=lambda p: p.ai_score or 0, reverse=True)
+    return judg.get("rooms", {})
+
+
+def apply_room_picks(selection: dict[str, list[Product]], slots: list[Slot], rooms: dict) -> dict:
+    notes = {}
+    for room, r in rooms.items():
+        notes[room] = {"summary": r.get("summary", ""), "palette": r.get("palette", [])}
+        for item, pick in r.get("picks", {}).items():
+            s = next((x for x in slots if x.room == room and x.item == item), None)
+            if not s or not selection.get(s.key):
+                continue
+            ps = selection[s.key]
+            idx = next((i for i, p in enumerate(ps) if str(p.id) == str(pick["id"])), None)
+            if idx is None:
+                continue
+            chosen = ps.pop(idx)
+            chosen.recommended, chosen.cohesion_note = True, pick.get("note", "")
+            ps.insert(0, chosen)
+    return notes
+
+
 def has_claude_credentials() -> bool:
     try:
         import anthropic  # noqa: F401
@@ -1183,7 +1372,7 @@ def write_outputs(selection: dict[str, list[Product]], slots: list[Slot], brief:
             size = (f"{rp['width_m']:g} × {rp['length_m']:g} m · {rp['area_m2']:g} m²"
                     if rp["dimensions_known"] else "Size not readable from plan")
             plan_html = (f'<div class="roomplan"><p><b>From the floor plan:</b> {e(size)}'
-                         f'{" — " + e(rp["features"]) if rp["features"] else ""}</p>'
+                         f'{" — " + e(rp["features"] if isinstance(rp["features"], str) else "; ".join(rp["features"])) if rp["features"] else ""}</p>'
                          f'<p><b>Size guidance:</b> {e(rp["size_guidance"])}</p></div>')
         look = ""
         note = room_notes.get(room)
@@ -1316,6 +1505,11 @@ def main() -> int:
     ap.add_argument("--rooms", help='comma-separated room names to run, e.g. "Kitchen,Living Room"')
     ap.add_argument("--no-ai", action="store_true", help="skip Claude; rank by keywords only")
     ap.add_argument("--delay", type=float, default=1.0, help="seconds between requests to a site")
+    ap.add_argument("--export-candidates", metavar="DIR",
+                    help="write each item's shortlist (candidates.json + contact sheets) for manual review")
+    ap.add_argument("--judgments", metavar="FILE",
+                    help="use scores and room picks from this file (written by a designer or by Claude in "
+                         "chat) instead of calling the Claude API")
     ap.add_argument("--cache-hours", type=float, default=24,
                     help="reuse downloaded pages/images for this many hours (0 = always download)")
     ap.add_argument("--embed-images", action="store_true",
@@ -1350,7 +1544,7 @@ def main() -> int:
     print(f"   candidates found for {found}/{len(slots)} items")
 
     image_cache: dict = {}
-    use_ai = not args.no_ai and has_claude_credentials()
+    use_ai = not args.no_ai and not args.judgments and has_claude_credentials()
     out.mkdir(parents=True, exist_ok=True)
 
     plan = None
@@ -1370,7 +1564,13 @@ def main() -> int:
     print(f"   downloading {len(shortlist)} product images")
     download_images(shortlist, fetcher, out / "images", image_cache)
 
-    if use_ai:
+    if args.export_candidates:
+        export_candidates(by_slot, slots, out, Path(args.export_candidates))
+    judged_rooms = None
+    if args.judgments:
+        print(f"3. Using judgments from {args.judgments} (no API calls)")
+        judged_rooms = apply_judgments(by_slot, slots, json.loads(Path(args.judgments).read_text()))
+    elif use_ai:
         calls = sum(1 for s in slots if by_slot.get(s.key))
         print(f"3. Claude is scoring fit with the room, size and scheme ({calls} requests)")
         ai_judge(by_slot, slots, brief, plan, fetcher, image_cache, brief_path.parent)
@@ -1380,12 +1580,14 @@ def main() -> int:
     selection = {}
     for s in slots:
         ps = by_slot.get(s.key, [])
-        if use_ai:
+        if use_ai or judged_rooms is not None:
             ps = [p for p in ps if p.ai_score is None or p.ai_score >= s.min_score]
         selection[s.key] = ps[: s.count]
 
     room_notes: dict = {}
-    if use_ai:
+    if judged_rooms is not None:
+        room_notes = apply_room_picks(selection, slots, judged_rooms)
+    elif use_ai:
         print("   Claude is coordinating each room so the pieces work together")
         room_notes = curate_rooms(selection, slots, brief, plan, image_cache)
 

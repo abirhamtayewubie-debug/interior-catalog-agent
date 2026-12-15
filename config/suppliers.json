@@ -4,7 +4,7 @@
     {
       "name": "MOHD",
       "type": "mohd",
-      "enabled": true,
+      "enabled": false,
       "_about": "Milan design store, authorised dealer for 1,100+ brands; prices in EUR incl. Italian VAT (22%)",
       "base_url": "https://shop.mohd.it",
       "image_base": "https://cdn.mohd.it",
@@ -291,6 +291,214 @@
         "Alessi",
         "Sambonet"
       ]
+    },
+    {
+      "name": "Tomassini",
+      "_note": "Tomassini Arredamenti (Italy) - ex-display 'Expo Offer' pieces from B&B Italia, Cassina, Giorgetti, Poliform, Flexform and others, discounted 15-30%. One-off pieces in the finish shown: check availability before specifying.",
+      "type": "prestashop",
+      "enabled": true,
+      "base_url": "https://www.tomassini.com",
+      "listing_urls": [
+        "https://www.tomassini.com/en/offers"
+      ],
+      "currency": "EUR",
+      "max_pages": 30,
+      "delay": 12,
+      "exclude_types": [
+        "outdoor"
+      ],
+      "lang": "en",
+      "category_pages": 2,
+      "_category_map_help": "Brief item (or query) -> Tomassini category paths under /en/. Items not listed (curtains, cushions, plants, TVs, paint, flooring, switches, appliances, taps, tiles) are not sold by Tomassini.",
+      "category_map": {
+        "Sofa": [
+          "sofas-and-armchairs/sofas"
+        ],
+        "Sectional sofa": [
+          "sofas-and-armchairs/sofas"
+        ],
+        "Coffee table": [
+          "tables-and-coffee-tables/coffee-tables"
+        ],
+        "Ottoman / coffee table": [
+          "sofas-and-armchairs/poufs-and-ottomans",
+          "tables-and-coffee-tables/coffee-tables"
+        ],
+        "Game / side tables": [
+          "tables-and-coffee-tables/coffee-tables"
+        ],
+        "Lounge chair": [
+          "sofas-and-armchairs/armchairs"
+        ],
+        "Bench / armchair": [
+          "sofas-and-armchairs/armchairs",
+          "complements-and-accessories/benches"
+        ],
+        "Luggage bench / chair": [
+          "complements-and-accessories/benches"
+        ],
+        "TV / media unit": [
+          "modern-living-rooms/living-room-furniture"
+        ],
+        "Media unit": [
+          "modern-living-rooms/living-room-furniture"
+        ],
+        "Sideboard": [
+          "modern-living-rooms/living-room-furniture"
+        ],
+        "Built-in shelving": [
+          "modern-living-rooms/modular-libraries"
+        ],
+        "Display cabinet / built-in": [
+          "modern-living-rooms/modular-libraries",
+          "modern-living-rooms/living-room-furniture"
+        ],
+        "Built-in storage": [
+          "modern-living-rooms/modular-libraries"
+        ],
+        "Ceiling light": [
+          "lighting/suspension-lamps"
+        ],
+        "Pendant over table": [
+          "lighting/suspension-lamps"
+        ],
+        "Pendants over island": [
+          "lighting/suspension-lamps"
+        ],
+        "Ceiling / pendant light": [
+          "lighting/suspension-lamps"
+        ],
+        "Pendant / ceiling light": [
+          "lighting/suspension-lamps"
+        ],
+        "Recessed / ceiling lights": [
+          "lighting/suspension-lamps"
+        ],
+        "Floor lamp": [
+          "lighting/floor-lamps"
+        ],
+        "Wall light": [
+          "lighting/wall-lamps"
+        ],
+        "Wall lights": [
+          "lighting/wall-lamps"
+        ],
+        "Vanity wall lights": [
+          "lighting/wall-lamps",
+          "bathroom-furniture/mirrors-and-lamps"
+        ],
+        "Bedside lamps / wall lights": [
+          "lighting/table-lamps",
+          "lighting/wall-lamps"
+        ],
+        "Bedside lamps": [
+          "lighting/table-lamps"
+        ],
+        "Table lamps": [
+          "lighting/table-lamps"
+        ],
+        "Night light / desk lamp": [
+          "lighting/table-lamps"
+        ],
+        "Rug": [
+          "complements-and-accessories/carpets"
+        ],
+        "Play rug": [
+          "complements-and-accessories/carpets"
+        ],
+        "Runner / doormat": [
+          "complements-and-accessories/carpets"
+        ],
+        "Wall art": [
+          "complements-and-accessories/kinetic-art"
+        ],
+        "Wall decor": [
+          "complements-and-accessories/kinetic-art"
+        ],
+        "Mirror": [
+          "complements-and-accessories/mirrors"
+        ],
+        "Mirrors": [
+          "complements-and-accessories/mirrors"
+        ],
+        "Mirror light / vanity light": [
+          "bathroom-furniture/mirrors-and-lamps"
+        ],
+        "Dining table": [
+          "tables-and-coffee-tables/tables"
+        ],
+        "Breakfast table": [
+          "tables-and-coffee-tables/tables"
+        ],
+        "Dining chairs": [
+          "chairs-and-stools/chairs",
+          "chairs-and-stools/dining-armchairs"
+        ],
+        "Bar / counter stools": [
+          "chairs-and-stools/stools"
+        ],
+        "Bed frame": [
+          "beds-and-bedrooms/double-beds"
+        ],
+        "Kids bed": [
+          "children-s-bedrooms/children-s-beds",
+          "beds-and-bedrooms/single-beds"
+        ],
+        "Bedside tables": [
+          "beds-and-bedrooms/dressers-and-nightstands"
+        ],
+        "Dresser": [
+          "beds-and-bedrooms/dressers-and-nightstands"
+        ],
+        "Wardrobe / closet system": [
+          "wardrobes/walk-in-closets",
+          "wardrobes/sliding-door-wardrobes"
+        ],
+        "Wardrobe": [
+          "wardrobes/hinged-door-wardrobes",
+          "children-s-bedrooms/children-s-wardrobes"
+        ],
+        "Desk & chair": [
+          "children-s-bedrooms/children-s-desks",
+          "tables-and-coffee-tables/desks"
+        ],
+        "Storage / toy storage": [
+          "children-s-bedrooms/children-s-furniture"
+        ],
+        "Kitchen cabinets": [
+          "kitchens"
+        ],
+        "Vanity unit": [
+          "bathroom-furniture/bathroom-cabinets"
+        ],
+        "Double vanity": [
+          "bathroom-furniture/bathroom-cabinets"
+        ],
+        "Washbasin": [
+          "bathroom-furniture/washbasins"
+        ],
+        "Washbasins": [
+          "bathroom-furniture/washbasins"
+        ],
+        "Freestanding bathtub": [
+          "bathroom-furniture/bathtubs"
+        ],
+        "Shower set": [
+          "bathroom-furniture/showers"
+        ],
+        "Walk-in shower set": [
+          "bathroom-furniture/showers"
+        ],
+        "Console table": [
+          "tables-and-coffee-tables/console"
+        ],
+        "Bench / shoe storage": [
+          "complements-and-accessories/benches"
+        ],
+        "Coat hooks / rack": [
+          "complements-and-accessories/coat-racks"
+        ]
+      }
     },
     {
       "name": "LineaSelect",
