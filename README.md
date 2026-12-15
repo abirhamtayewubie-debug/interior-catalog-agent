@@ -108,14 +108,22 @@ python agent.py --rooms "Kitchen" --design-plan output/design_plan.json
 
   An item can also be just a string, such as `"Vase"`.
 
-**`config/suppliers.json`**: two kinds of supplier:
+**`config/suppliers.json`**: three kinds of supplier:
 
 | type | works for | what to give |
 |---|---|---|
+| `mohd` | [MOHD](https://shop.mohd.it), the Milan design store and authorized dealer for 1,100+ brands | already set up |
 | `shopify` | any Shopify store (check: `https://shop.com/products.json` shows JSON) | `base_url` |
 | `jsonld` | most other shops (their product pages contain schema.org Product data for Google) | `search_url` with `{query}`, and `product_link_pattern`, a regex matching product page paths such as `^/p/` |
 
-To find a site's `product_link_pattern`, open a product page and look at its URL path (e.g. `/products/oak-chair` → `^/products/`).
+**MOHD (Italian brands):**
+- **No site search.** MOHD's `robots.txt` doesn't allow automated site search. Instead, the agent matches each item to MOHD's own categories (for example "floor lamp" → `lighting/floor-lamps`) and reads those category pages. Each page lists 40 products with brand, price and image.
+- **Brands.** `brands_only` keeps only famous Italian brands, more than 100, grouped in `brands_by_group`: B&B Italia, Cassina, Poltrona Frau, Minotti, Molteni&C, Flexform, Poliform, Flos, Artemide, Foscarini, Antoniolupi, Agape, Gessi, Boffi, Mutina, Salvatori, Smeg and more.
+- **Fixing a category.** `category_map` sets exact categories for an item. An empty list means MOHD doesn't sell it (for example paint or light switches); source those from another supplier.
+- **Prices.** Prices are in EUR, including Italian VAT (22%). Many pieces are made to order; the lead time (for example "18/20 weeks") is added to each product's description for Claude.
+- **Budgets.** Italian designer pieces cost well above the starter brief's budgets (a designer sofa is typically €3,000–15,000), so set `budget_max` for each item to suit the project.
+
+**Speed and caching:** the agent waits 1 second between requests. A full room takes about 7 minutes the first time and about 2 minutes on re-runs, because pages and images are cached in `.cache/` for 24 hours (`--cache-hours 0` turns this off).
 
 ## Automate it
 

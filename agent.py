@@ -36,6 +36,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import urllib.robotparser
@@ -74,6 +75,7 @@ class Product:
     local_image: str = ""
     recommended: bool = False
     cohesion_note: str = ""
+    source_queries: list[str] = field(default_factory=list)  # found in a category chosen for these
 
     def text(self) -> str:
         return " ".join([self.title, self.product_type, " ".join(self.tags), self.description]).lower()
@@ -84,8 +86,12 @@ class Product:
 # ----------------------------------------------------------------------------
 
 class Fetcher:
-    def __init__(self, delay: float = 1.0):
+    def __init__(self, delay: float = 1.0, cache_dir: Path | None = None, cache_hours: float = 24):
         self.delay = delay
+        self.cache_dir = cache_dir
+        self.cache_seconds = cache_hours * 3600
+        if cache_dir:
+            cache_dir.mkdir(parents=True, exist_ok=True)
         self._robots: dict[str, urllib.robotparser.RobotFileParser] = {}
         self._last = 0.0
 
@@ -94,14 +100,27 @@ class Fetcher:
         root = f"{parts.scheme}://{parts.netloc}"
         if root not in self._robots:
             rp = urllib.robotparser.RobotFileParser(root + "/robots.txt")
+            # fetch robots.txt with our own User-Agent (some sites refuse Python's default one)
+            req = urllib.request.Request(root + "/robots.txt", headers={"User-Agent": USER_AGENT})
             try:
-                rp.read()
+                with urllib.request.urlopen(req, timeout=30) as resp:
+                    rp.parse(resp.read().decode("utf-8", errors="replace").splitlines())
+            except urllib.error.HTTPError as e:
+                if e.code in (401, 403):
+                    rp.disallow_all = True   # standard: forbidden robots.txt means stay out
+                else:
+                    rp.allow_all = True      # no robots.txt: everything allowed
             except Exception:
                 rp.allow_all = True
             self._robots[root] = rp
         return self._robots[root].can_fetch(USER_AGENT, url)
 
     def get(self, url: str, binary: bool = False):
+        cached = self._cache_path(url)
+        if cached and cached.exists() and time.time() - cached.stat().st_mtime < self.cache_seconds:
+            meta = json.loads(cached.with_suffix(".json").read_text())
+            data = cached.read_bytes()
+            return (data, meta["type"]) if binary else data.decode(meta.get("charset") or "utf-8", errors="replace")
         if not self.allowed(url):
             raise PermissionError(f"robots.txt disallows {url}")
         wait = self.delay - (time.time() - self._last)
@@ -111,10 +130,20 @@ class Fetcher:
         with urllib.request.urlopen(req, timeout=30) as resp:
             self._last = time.time()
             data = resp.read()
-            if binary:
-                return data, resp.headers.get_content_type()
+            ctype = resp.headers.get_content_type()
             charset = resp.headers.get_content_charset() or "utf-8"
+            if cached:
+                cached.write_bytes(data)
+                cached.with_suffix(".json").write_text(json.dumps({"url": url, "type": ctype, "charset": charset}))
+            if binary:
+                return data, ctype
             return data.decode(charset, errors="replace")
+
+    def _cache_path(self, url: str) -> Path | None:
+        if not self.cache_dir:
+            return None
+        import hashlib
+        return self.cache_dir / hashlib.sha1(url.encode()).hexdigest()
 
 
 def strip_html(s: str) -> str:
@@ -270,7 +299,8 @@ def _parse_product_page(sup: dict, url: str, page: str) -> Product | None:
                 tags=extra,
                 available="OutOfStock" not in str(offers.get("availability", "")),
             )
-    if parser.meta.get("og:title"):  # fallback: Open Graph only
+    if parser.meta.get("og:title") and "product" in parser.meta.get("og:type", "").lower():
+        # fallback: Open Graph product tags only (skips category/brand pages)
         return Product(supplier=sup["name"], id=url, title=parser.meta["og:title"], url=url,
                        image_url=parser.meta.get("og:image", ""),
                        description=parser.meta.get("og:description", ""))
@@ -350,16 +380,229 @@ def build_slots(brief: dict, only_rooms: set[str] | None) -> list[Slot]:
     return slots
 
 
+# ---- MOHD (shop.mohd.it, Milan) ----------------------------------------------
+# MOHD's robots.txt disallows site search, so products are discovered through
+# its category pages (listed in its public category sitemap). Listing pages
+# embed name/brand/price/image for 40 products each; product pages add the
+# description, designer and lead time.
+
+# item words -> words used in MOHD category paths
+MOHD_SYNONYMS = {
+    "rug": ["carpet"], "runner": ["carpet"], "doormat": ["carpet"], "play mat": ["carpet"],
+    "couch": ["sofa"], "sectional": ["corner", "modular"], "faucet": ["faucet", "tap"],
+    "mixer": ["tap"], "tap": ["tap"], "basin": ["wash basin"], "washbasin": ["wash basin"],
+    "sink": ["sink", "wash basin"], "flooring": ["parquet", "porcelain stoneware"],
+    "floor tile": ["porcelain stoneware", "stone marble"], "wall tile": ["porcelain stoneware"],
+    "backsplash": ["porcelain stoneware"], "zellige": ["porcelain stoneware"],
+    "marble": ["stone marble"], "stone": ["stone marble"], "countertop": ["stone marble"],
+    "wallpaper": ["wallpaper"], "panel": ["boiserie"], "art": ["painting print"],
+    "artwork": ["painting print"], "print": ["painting print"], "wall decor": ["painting print"],
+    "plant": ["artificial plant", "plant pot planter"], "planter": ["plant pot planter"],
+    "pendant": ["chandelier"], "chandelier": ["chandelier"], "under cabinet": ["led lamp"],
+    "led strip": ["led lamp"], "display cabinet": ["cabinet cupboard"], "cabinet": ["cabinet cupboard"], "ceiling light": ["ceiling lamp"],
+    "flush mount": ["ceiling lamp"], "downlight": ["ceiling lamp", "architectural"],
+    "recessed": ["architectural"], "wall light": ["wall lamp"], "sconce": ["wall lamp"],
+    "vanity light": ["wall lamp", "mirror lamp"], "mirror light": ["mirror lamp"],
+    "bedside lamp": ["bedside lamp"], "night light": ["kids lighting", "bedside lamp"],
+    "bedside table": ["bedside table"], "nightstand": ["bedside table"],
+    "dresser": ["dresser"], "chest of drawers": ["dresser"], "sideboard": ["cabinet cupboard"],
+    "buffet": ["cabinet cupboard"], "credenza": ["cabinet cupboard"], "media unit": ["tv stand"],
+    "media console": ["tv stand"], "tv unit": ["tv stand"], "bookcase": ["bookshelf"],
+    "shelving": ["bookshelf", "wall unit"], "shelf": ["bookshelf"], "wardrobe": ["wardrobe"],
+    "closet": ["wardrobe"], "stool": ["high stool"], "kids bed": ["kids bed cot"],
+    "single bed": ["single", "kids bed cot"], "bed frame": ["double"], "bed": ["double"],
+    "kids chair": ["children seating"], "desk": ["desk"], "toy storage": ["kids design", "storage"],
+    "bedding": ["linen duvet"], "duvet cover": ["linen duvet"], "sheet set": ["linen duvet"],
+    "towel": ["bath towel"], "bath mat": ["bathroom rug"], "towel rail": ["bathroom accessory"],
+    "robe hook": ["bathroom accessory"], "soap dispenser": ["bathroom accessory"],
+    "toilet roll holder": ["bathroom accessory"], "toilet": ["bathroom furniture", "sanitary"],
+    "bathtub": ["tub"], "freestanding bath": ["tub"], "bath filler": ["tap", "faucet"],
+    "vanity": ["bathroom furniture"], "shower": ["shower"], "curtain": ["fabric"],
+    "drape": ["fabric"], "blind": ["fabric"], "cushion": ["cushion blanket"], "throw": ["cushion blanket"],
+    "pillow": ["cushion blanket"], "vase": ["vase"], "centerpiece": ["centerpiece"],
+    "fruit bowl": ["centerpiece", "bowl"], "canister": ["jar container"], "board": ["kitchen accessory"],
+    "handle": ["handle"], "door handle": ["handle"], "knob": ["handle"], "pull": ["handle"],
+    "coat rack": ["coat rack"], "coat hook": ["coat rack", "wall coat hanger"],
+    "console": ["console table"], "console table": ["console table"], "bench": ["bench"],
+    "shoe cabinet": ["hallway"], "shoe storage": ["hallway"], "ottoman": ["pouf"], "pouf": ["pouf"],
+    "refrigerator": ["refrigerator"], "fridge": ["refrigerator"], "oven": ["oven"],
+    "cooktop": ["hob"], "hob": ["hob"], "induction": ["induction hob"], "range hood": ["hood"],
+    "extractor": ["hood"], "cooker hood": ["hood"], "dishwasher": ["dishwasher"],
+    "microwave": ["microwave", "oven"], "kitchen cabinet": ["kitchen"], "speaker": ["hi tech audio"],
+    "soundbar": ["hi tech audio"], "sound bar": ["hi tech audio"], "tv": ["hi tech audio"],
+    "television": ["hi tech audio"], "heated towel": ["radiator"], "towel warmer": ["radiator"],
+    "exhaust fan": ["fan"], "extractor fan": ["fan"], "switch": ["light accessory"],
+    "socket": ["light accessory"], "lounge chair": ["armchair", "lounge"],
+    "accent chair": ["armchair"], "armchair": ["armchair"], "dining chair": ["chair"],
+    "dining table": ["dining table"], "coffee table": ["coffee table"], "side table": ["side table", "small table"],
+    "game table": ["gaming table"], "bistro table": ["bar table bistro"], "kitchen table": ["dining table"],
+    "storage box": ["decorative box"], "basket": ["basket", "decorative box"],
+}
+
+
+def _mohd_words(s: str) -> list[str]:
+    words = re.findall(r"[a-z]+", s.lower().replace("&", " "))
+    out = []
+    for w in words:
+        if w.endswith("ies") and len(w) > 4:
+            w = w[:-3] + "y"
+        elif w.endswith(("ches", "shes", "xes")):
+            w = w[:-2]
+        elif w.endswith("s") and not w.endswith("ss") and len(w) > 3:
+            w = w[:-1]
+        out.append(w)
+    return out
+
+
+def _brand_key(name: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", name.lower().replace("&", "e").replace(" and ", "e"))
+
+
+def _mohd_next_data(page: str) -> dict:
+    m = re.search(r'<script id="__NEXT_DATA__" type="application/json">(.*?)</script>', page, re.S)
+    return json.loads(m.group(1)) if m else {}
+
+
+def _mohd_image(base: str, path: str, size: int = 800) -> str:
+    if not path:
+        return ""
+    if path.startswith("http"):
+        return path
+    return f"{base}/cache/image/width={size},height={size},fit=pad,background=white,format=jpeg/{path.lstrip('/')}"
+
+
+def _mohd_categories(sup: dict, fetcher: Fetcher) -> list[str]:
+    xml = fetcher.get(sup["base_url"].rstrip("/") + f"/sitemap/{sup.get('lang', 'en')}/categories")
+    prefix = sup["base_url"].rstrip("/") + f"/{sup.get('lang', 'en')}/"
+    paths = [u[len(prefix):-5] for u in re.findall(r"<loc>([^<]+)</loc>", xml)
+             if u.startswith(prefix) and u.endswith(".html")]
+    skip = tuple(sup.get("skip_category_prefixes", [
+        "outdoor-furniture", "lighting/outdoor-lamps", "contract-furniture", "office",
+        "accessories/luggage", "kitchen/pots-and-pans", "kitchen/sugar-bowls", "kitchen/coffee-pots"]))
+    return [p for p in paths if not p.startswith(skip)]
+
+
+def _mohd_match(terms: list[str], categories: list[str], limit: int) -> list[str]:
+    """Rank categories whose path contains all the words of a term (synonyms included)."""
+    scored: dict[str, float] = {}
+    expanded = []
+    for t in terms:
+        expanded.append(t)
+        expanded += MOHD_SYNONYMS.get(t.lower(), [])
+    for t in expanded:
+        tw = set(_mohd_words(t))
+        if not tw:
+            continue
+        for c in categories:
+            last = set(_mohd_words(c.rsplit("/", 1)[-1]))
+            full = set(_mohd_words(c))
+            if tw <= last:
+                score = 3 - 0.1 * len(last - tw)
+            elif tw <= full:
+                score = 1 - 0.1 * len(full - tw)
+            else:
+                continue
+            scored[c] = max(scored.get(c, -9), score)
+    return [c for c, _ in sorted(scored.items(), key=lambda kv: -kv[1])][:limit]
+
+
+def collect_mohd(sup: dict, slots: list["Slot"], fetcher: Fetcher) -> list[Product]:
+    base = sup["base_url"].rstrip("/")
+    lang = sup.get("lang", "en")
+    cdn = sup.get("image_base", "https://cdn.mohd.it")
+    brands = [_brand_key(b) for b in sup.get("brands_only", [])]
+    manual = {k.lower(): v for k, v in sup.get("category_map", {}).items()}
+    categories = _mohd_categories(sup, fetcher)
+    print(f"   {len(categories)} categories in sitemap")
+
+    # which categories to read, per search query (shared by rooms)
+    wanted: dict[str, list[str]] = {}
+    for s in slots:
+        if s.query in wanted:
+            continue
+        cats = manual.get(s.query.lower(), manual.get(s.item.lower()))
+        if cats is None:  # an empty list in category_map means "MOHD doesn't sell this"
+            cats = _mohd_match([s.query] + s.keywords, categories, sup.get("categories_per_item", 2))
+        wanted[s.query] = cats
+
+    queries_for_cat: dict[str, list[str]] = {}
+    for q, cs in wanted.items():
+        for c in cs:
+            queries_for_cat.setdefault(c, []).append(q)
+
+    listed: dict[str, dict] = {}
+    pages = sup.get("listing_pages", 1)
+    for cat in sorted({c for cs in wanted.values() for c in cs}):
+        for page_no in range(1, pages + 1):
+            url = f"{base}/{lang}/{cat}.html" + (f"?p={page_no}" if page_no > 1 else "")
+            try:
+                data = _mohd_next_data(fetcher.get(url))
+            except Exception as e:
+                print(f"   ! {cat}: {e}")
+                break
+            items = data.get("props", {}).get("pageProps", {}).get("products") or []
+            for it in items:
+                bk = _brand_key(it.get("brand") or "")
+                if brands and not any(bk == b or bk.startswith(b) for b in brands):
+                    continue
+                if not it.get("is_in_stock", True) and not sup.get("include_made_to_order", True):
+                    continue
+                listed.setdefault(it["slug"], {**it, "_category": cat})
+            if len(items) < 40:
+                break
+    print(f"   {len(listed)} products from {len(brands) or 'all'} brands across "
+          f"{len({c for cs in wanted.values() for c in cs})} categories")
+
+    # product pages for description, designer and lead time (capped per category)
+    per_cat: dict[str, int] = {}
+    cap = sup.get("max_products_per_query", 12)
+    out: list[Product] = []
+    for slug, it in listed.items():
+        price = to_float(it.get("price"))
+        p = Product(
+            supplier=f"{sup['name']} · {it.get('brand', '')}".strip(" ·"),
+            id=str(it.get("id")),
+            title=f"{it.get('brand', '')} {it.get('name', '')}".strip(),
+            url=f"{base}/{lang}/{slug}.html",
+            image_url=_mohd_image(cdn, it.get("image", "")),
+            price=price,
+            currency=sup.get("currency", "EUR"),
+            product_type=it["_category"].rsplit("/", 1)[-1].replace("-", " "),
+            tags=[it.get("brand", ""), it["_category"].replace("/", " ").replace("-", " ")],
+            available=True,
+            source_queries=queries_for_cat.get(it["_category"], []),
+        )
+        if per_cat.get(it["_category"], 0) < cap:
+            per_cat[it["_category"]] = per_cat.get(it["_category"], 0) + 1
+            try:
+                prod = _mohd_next_data(fetcher.get(p.url)).get("props", {}).get("pageProps", {}).get("product") or {}
+                desc = strip_html(prod.get("description", ""))
+                designer = (prod.get("designer") or {}).get("name", "")
+                lead = (((prod.get("stock_details") or {}).get("stock_status")) or {}).get("name", "")
+                bits = [f"Designer: {designer}." if designer else "", f"Lead time: {lead}." if lead else "", desc]
+                p.description = " ".join(b for b in bits if b)[:1500]
+                if prod.get("price", {}).get("taxed"):
+                    p.price = to_float(prod["price"]["taxed"])
+            except Exception as e:
+                print(f"   ! {p.url}: {e}")
+        out.append(p)
+    return out
+
+
 def collect_all(suppliers: list[dict], slots: list[Slot], fetcher: Fetcher) -> list[Product]:
     queries = sorted({s.query for s in slots})  # same search shared by every room
     products: list[Product] = []
     for sup in suppliers:
+        if not sup.get("enabled", True):
+            continue
         print(f"-> {sup['name']} ({sup['type']})")
         try:
             if sup["type"] == "shopify":
                 got = collect_shopify(sup, fetcher)
             elif sup["type"] == "jsonld":
                 got = collect_jsonld(sup, queries, fetcher)
+            elif sup["type"] == "mohd":
+                got = collect_mohd(sup, slots, fetcher)
             else:
                 print(f"   ! unknown supplier type {sup['type']}")
                 continue
@@ -381,6 +624,12 @@ def _hits(text: str, words: list[str]) -> list[str]:
     return [w for w in words if re.search(r"\b" + re.escape(w.lower()) + r"(s|es)?\b", text)]
 
 
+# words in a product name that mean it is a part/accessory, not the item itself
+ACCESSORY_WORDS = ["cushion", "cover", "spare", "replacement", "driver", "bulb", "kit", "adapter",
+                   "fixing", "connector", "transformer", "battery", "filter", "glass diffuser",
+                   "base for", "shade for", "frame mirror", "sample"]
+
+
 def prefilter(products: list[Product], slots: list[Slot]) -> dict[str, list[Product]]:
     by_slot: dict[str, list[Product]] = {}
     for s in slots:
@@ -389,11 +638,16 @@ def prefilter(products: list[Product], slots: list[Slot]) -> dict[str, list[Prod
         for p in products:
             t = p.text()
             title_t = (p.title + " " + p.product_type).lower()
-            if not p.available or not _hits(title_t, s.keywords) or _hits(title_t, s.exclude_keywords):
+            matched = s.query in p.source_queries or _hits(title_t, s.keywords)
+            if not p.available or not matched or _hits(title_t, s.exclude_keywords):
                 continue
             if s.budget_max and p.price is not None and p.price > s.budget_max:
                 continue
-            if st.get("strict_avoid", True) and _hits(t, st.get("avoid", [])):
+            # avoid-words reject on the name; in descriptions they often only list optional finishes
+            if st.get("strict_avoid", True) and _hits(title_t, st.get("avoid", [])):
+                continue
+            wanted_words = " ".join([s.item, s.query] + s.keywords).lower()
+            if any(w not in wanted_words for w in _hits(title_t, ACCESSORY_WORDS)):
                 continue
             score = (2.0 * len(_hits(t, st.get("style_keywords", [])))
                      + 1.5 * len(_hits(t, st.get("colors", [])))
@@ -1058,6 +1312,8 @@ def main() -> int:
     ap.add_argument("--rooms", help='comma-separated room names to run, e.g. "Kitchen,Living Room"')
     ap.add_argument("--no-ai", action="store_true", help="skip Claude; rank by keywords only")
     ap.add_argument("--delay", type=float, default=1.0, help="seconds between requests to a site")
+    ap.add_argument("--cache-hours", type=float, default=24,
+                    help="reuse downloaded pages/images for this many hours (0 = always download)")
     ap.add_argument("--embed-images", action="store_true",
                     help="put images inside catalog.html so it is a single file you can email")
     ap.add_argument("--design-plan", help="reuse a saved design_plan.json (floor plan reading + colour "
@@ -1068,7 +1324,8 @@ def main() -> int:
     brief = json.loads(brief_path.read_text())
     suppliers = json.loads(Path(args.suppliers).read_text())["suppliers"]
     out = Path(args.out)
-    fetcher = Fetcher(delay=args.delay)
+    fetcher = Fetcher(delay=args.delay, cache_dir=Path(".cache") if args.cache_hours > 0 else None,
+                      cache_hours=args.cache_hours)
 
     only = {r.strip().lower() for r in args.rooms.split(",")} if args.rooms else None
     slots = build_slots(brief, only)
