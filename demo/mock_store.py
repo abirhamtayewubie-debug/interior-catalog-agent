@@ -118,7 +118,7 @@ def svg(slug, rgb):
             g = (f'<path d="M120 110 Q200 85 280 110 L270 220 L130 220 Z" fill="{c}"/>'
                  f'<rect x="110" y="200" width="180" height="50" rx="18" fill="{d}"/>'
                  f'<path d="M125 250 L115 300 M275 250 L285 300" stroke="{wood}" stroke-width="9"/>')
-    elif "rug" in s or "mat" in s:
+    elif "rug" in s or s.endswith("-mat"):
         g = (f'<path d="M60 250 L120 130 L340 130 L280 250 Z" fill="{c}"/>'
              f'<path d="M85 238 L132 142 L322 142 L275 238 Z" fill="none" stroke="{d}" stroke-width="4" stroke-dasharray="2 6"/>')
     elif "floor-lamp" in s:

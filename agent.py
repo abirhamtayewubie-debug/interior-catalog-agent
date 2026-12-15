@@ -72,6 +72,8 @@ class Product:
     ai_score: float | None = None
     reason: str = ""
     local_image: str = ""
+    recommended: bool = False
+    cohesion_note: str = ""
 
     def text(self) -> str:
         return " ".join([self.title, self.product_type, " ".join(self.tags), self.description]).lower()
@@ -476,23 +478,208 @@ def style_text(project: str, room: str, style: dict) -> str:
     return "\n".join(lines)
 
 
-def ai_judge(by_slot: dict[str, list[Product]], slots: list[Slot], brief: dict,
-             fetcher: Fetcher, image_cache: dict, base_dir: Path) -> None:
-    import anthropic  # imported lazily so --no-ai works without the SDK
+def _ask_claude(client, system: str, content: list[dict], schema: dict, label: str,
+                effort: str = "medium") -> dict | None:
+    """One structured-output request. Returns the parsed JSON, or None on failure."""
+    import anthropic
+
+    try:
+        resp = client.beta.messages.create(
+            model=MODEL,
+            max_tokens=16000,
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
+            output_config={"effort": effort, "format": {"type": "json_schema", "schema": schema}},
+            system=system,
+            messages=[{"role": "user", "content": content}],
+        )
+    except anthropic.APIStatusError as e:
+        print(f"   ! Claude API error ({e.status_code}) for {label}: {e.message}")
+        return None
+    except anthropic.APIConnectionError as e:
+        print(f"   ! could not reach Claude for {label}: {e}")
+        return None
+    if resp.stop_reason != "end_turn":
+        print(f"   ! Claude stopped ({resp.stop_reason}) for {label}")
+        return None
+    text = "".join(b.text for b in resp.content if b.type == "text")
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        print(f"   ! unreadable answer for {label}")
+        return None
+
+
+# ---- 3a. Floor plan + house-wide design scheme ------------------------------
+
+_COLOR = {"type": "object", "properties": {"name": {"type": "string"}, "hex": {"type": "string"},
+                                            "role": {"type": "string"}},
+          "required": ["name", "hex", "role"], "additionalProperties": False}
+
+DESIGN_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "scheme": {
+            "type": "object",
+            "properties": {
+                "summary": {"type": "string"},
+                "palette": {"type": "array", "items": _COLOR},
+                "wood_tone": {"type": "string"},
+                "metal_finish": {"type": "string"},
+                "materials": {"type": "array", "items": {"type": "string"}},
+                "textures": {"type": "array", "items": {"type": "string"}},
+                "flow_notes": {"type": "string"},
+                "avoid": {"type": "array", "items": {"type": "string"}},
+            },
+            "required": ["summary", "palette", "wood_tone", "metal_finish", "materials",
+                         "textures", "flow_notes", "avoid"],
+            "additionalProperties": False,
+        },
+        "rooms": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "room": {"type": "string"},
+                    "found_on_plan": {"type": "boolean"},
+                    "plan_label": {"type": "string"},
+                    "dimensions_known": {"type": "boolean"},
+                    "width_m": {"type": "number"},
+                    "length_m": {"type": "number"},
+                    "area_m2": {"type": "number"},
+                    "features": {"type": "string"},
+                    "layout_notes": {"type": "string"},
+                    "size_guidance": {"type": "string"},
+                    "accent_colors": {"type": "array", "items": _COLOR},
+                },
+                "required": ["room", "found_on_plan", "plan_label", "dimensions_known", "width_m",
+                             "length_m", "area_m2", "features", "layout_notes", "size_guidance",
+                             "accent_colors"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["scheme", "rooms"],
+    "additionalProperties": False,
+}
+
+DESIGN_SYSTEM = (
+    "You are the lead interior designer on a whole-home project. First, read the floor plan "
+    "carefully: identify each room, its dimensions (from written dimensions or the scale bar; "
+    "never guess - set dimensions_known false and use 0 when you cannot read them), doors, "
+    "windows, openings and fixed elements. Then define ONE design scheme for the whole home "
+    "so every room feels part of the same house: a palette of 5-8 colours with roles "
+    "(base, secondary, accent, wood, metal), a single wood tone, a single metal finish, core "
+    "materials and textures, and how colour should flow between connected rooms. Each room may "
+    "have 1-2 accent colours of its own that still sit inside the scheme. For each room give "
+    "practical size guidance (e.g. max sofa width, rug size, dining table size, bed size, "
+    "clearances) based on its real dimensions and openings."
+)
+
+
+def _floor_plan_block(ref: str, base_dir: Path) -> dict | None:
+    path = (base_dir / ref).resolve()
+    data = path.read_bytes()
+    mime = mimetypes.guess_type(path.name)[0] or ""
+    if mime == "application/pdf":
+        return {"type": "document", "source": {"type": "base64", "media_type": mime,
+                                               "data": base64.standard_b64encode(data).decode()}}
+    block = _image_block(data, mime)
+    if not block:
+        print(f"   ! floor plan {ref}: use a JPG/PNG/WebP under 4.5 MB, or a PDF")
+    return block
+
+
+def make_design_plan(brief: dict, fetcher: Fetcher, base_dir: Path) -> dict | None:
+    import anthropic
 
     client = anthropic.Anthropic()
-    project_mood = _load_images(brief.get("mood_board_images", []), fetcher, base_dir)
-    room_mood: dict[str, list[dict]] = {}
-    for room in brief["rooms"]:
-        if room.get("mood_board_images"):
-            room_mood[room["name"]] = _load_images(room["mood_board_images"], fetcher, base_dir)
+    content: list[dict] = []
+    if brief.get("floor_plan"):
+        try:
+            block = _floor_plan_block(brief["floor_plan"], base_dir)
+        except OSError as e:
+            print(f"   ! could not open floor plan {brief['floor_plan']}: {e}")
+            block = None
+        if block:
+            content += [{"type": "text", "text": "Floor plan:"}, block]
+    mood = _load_images(brief.get("mood_board_images", []), fetcher, base_dir)
+    if mood:
+        content += [{"type": "text", "text": "Project mood board:"}] + mood
+    rooms_txt = []
+    for r in brief["rooms"]:
+        extra = f" (designer says: {r['dimensions']})" if r.get("dimensions") else ""
+        style = r.get("style", {})
+        own = f" Room style: {json.dumps(style)}" if style else ""
+        rooms_txt.append(f"- {r['name']}{extra}.{own}")
+    content.append({"type": "text", "text":
+                    style_text(brief.get("project", ""), "whole home", brief.get("style", {}))
+                    + "\n\nRooms in the brief (use these exact names in `room`; match them to the "
+                    "plan's labels):\n" + "\n".join(rooms_txt)})
+    return _ask_claude(client, DESIGN_SYSTEM, content, DESIGN_SCHEMA, "design plan", effort="high")
 
+
+def scheme_text(plan: dict | None, room: str | None = None) -> str:
+    if not plan:
+        return ""
+    sc = plan["scheme"]
+    lines = ["HOUSE DESIGN SCHEME (every product must sit inside this):",
+             sc["summary"],
+             "Palette: " + "; ".join(f"{c['name']} {c['hex']} ({c['role']})" for c in sc["palette"]),
+             f"Wood tone: {sc['wood_tone']}. Metal finish: {sc['metal_finish']}.",
+             "Materials: " + ", ".join(sc["materials"]) + ". Textures: " + ", ".join(sc["textures"]) + ".",
+             "Avoid: " + ", ".join(sc["avoid"]) + "."]
+    r = room_plan(plan, room) if room else None
+    if r:
+        if r["dimensions_known"]:
+            lines.append(f"ROOM SIZE: {r['width_m']:g} x {r['length_m']:g} m ({r['area_m2']:g} m2).")
+        lines += [f"Room features: {r['features']}", f"Layout: {r['layout_notes']}",
+                  f"Size guidance: {r['size_guidance']}"]
+        if r["accent_colors"]:
+            lines.append("Room accents: " + "; ".join(f"{c['name']} {c['hex']}" for c in r["accent_colors"]))
+    return "\n".join(lines)
+
+
+def room_plan(plan: dict | None, room: str) -> dict | None:
+    if not plan:
+        return None
+    return next((r for r in plan.get("rooms", []) if r["room"].lower() == room.lower()), None)
+
+
+# ---- 3b. Score each item's candidates ----------------------------------------
+
+def _load_mood(brief: dict, fetcher: Fetcher, base_dir: Path) -> tuple[list[dict], dict[str, list[dict]]]:
+    project_mood = _load_images(brief.get("mood_board_images", []), fetcher, base_dir)
+    room_mood = {r["name"]: _load_images(r["mood_board_images"], fetcher, base_dir)
+                 for r in brief["rooms"] if r.get("mood_board_images")}
+    return project_mood, room_mood
+
+
+def _product_blocks(p: Product, label: str, image_cache: dict) -> list[dict]:
+    price = f"{p.price} {p.currency}" if p.price is not None else "unknown"
+    blocks = [{"type": "text", "text": f"{label} {p.title} - {p.supplier} - price {price}\n{p.description[:600]}"}]
+    img = image_cache.get(p.image_url)
+    if img:
+        b = _image_block(*img)
+        if b:
+            blocks.append(b)
+    return blocks
+
+
+def ai_judge(by_slot: dict[str, list[Product]], slots: list[Slot], brief: dict, plan: dict | None,
+             fetcher: Fetcher, image_cache: dict, base_dir: Path) -> None:
+    import anthropic
+
+    client = anthropic.Anthropic()
+    project_mood, room_mood = _load_mood(brief, fetcher, base_dir)
     for s in slots:
         cands = by_slot.get(s.key, [])[: s.ai_candidates]
         if not cands:
             continue
-        print(f"   judging {len(cands)} x {s.key}")
+        print(f"   scoring {len(cands)} x {s.key}")
         content: list[dict] = [{"type": "text", "text": style_text(brief.get("project", ""), s.room, s.style)}]
+        if plan:
+            content.append({"type": "text", "text": scheme_text(plan, s.room)})
         mood = room_mood.get(s.room) or project_mood
         if mood:
             content.append({"type": "text", "text": "Mood board:"})
@@ -502,42 +689,93 @@ def ai_judge(by_slot: dict[str, list[Product]], slots: list[Slot], brief: dict,
                         f"Requirements: {s.requirements or 'none'}. "
                         f"Budget max: {s.budget_max or 'n/a'}.\nCandidates follow."})
         for i, p in enumerate(cands):
-            price = f"{p.price} {p.currency}" if p.price is not None else "unknown"
-            content.append({"type": "text", "text":
-                            f"[{i}] {p.title} - {p.supplier} - price {price}\n{p.description[:600]}"})
-            img = image_cache.get(p.image_url)
-            if img:
-                b = _image_block(*img)
-                if b:
-                    content.append(b)
-        content.append({"type": "text", "text": "Score every candidate by its [index]."})
-
-        try:
-            resp = client.beta.messages.create(
-                model=MODEL,
-                max_tokens=16000,
-                betas=["server-side-fallback-2026-07-01"],
-                fallbacks="default",
-                output_config={"effort": "medium",
-                               "format": {"type": "json_schema", "schema": JUDGE_SCHEMA}},
-                system=JUDGE_SYSTEM,
-                messages=[{"role": "user", "content": content}],
-            )
-        except anthropic.APIStatusError as e:
-            print(f"   ! Claude API error ({e.status_code}); keeping keyword ranking for {s.key}")
+            content += _product_blocks(p, f"[{i}]", image_cache)
+        content.append({"type": "text", "text": "Score every candidate by its [index]. "
+                        "A product that does not fit the room's size or the house palette scores below 5."})
+        res = _ask_claude(client, JUDGE_SYSTEM, content, JUDGE_SCHEMA, s.key)
+        if not res:
+            print(f"     keeping keyword ranking for {s.key}")
             continue
-        except anthropic.APIConnectionError as e:
-            print(f"   ! could not reach Claude ({e}); keeping keyword ranking for {s.key}")
-            continue
-        if resp.stop_reason != "end_turn":
-            print(f"   ! Claude stopped ({resp.stop_reason}); keeping keyword ranking for {s.key}")
-            continue
-        text = "".join(b.text for b in resp.content if b.type == "text")
-        for r in json.loads(text)["results"]:
+        for r in res["results"]:
             if 0 <= r["index"] < len(cands):
                 cands[r["index"]].ai_score = float(r["score"])
                 cands[r["index"]].reason = r["reason"]
         by_slot[s.key] = sorted(cands, key=lambda p: (p.ai_score or 0), reverse=True)
+
+
+# ---- 3c. Curate a coordinated set per room -----------------------------------
+
+CURATE_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "room_summary": {"type": "string"},
+        "room_palette": {"type": "array", "items": _COLOR},
+        "selections": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"item_index": {"type": "integer"}, "option_index": {"type": "integer"},
+                               "note": {"type": "string"}},
+                "required": ["item_index", "option_index", "note"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["room_summary", "room_palette", "selections"],
+    "additionalProperties": False,
+}
+
+CURATE_SYSTEM = (
+    "You are the lead interior designer assembling the final look for one room. You see every "
+    "item the room needs with its shortlisted product options (photos and details). Choose "
+    "exactly one option per item so that together they form ONE coordinated set: colours sit "
+    "inside the house palette, wood tones and metal finishes match, textures are layered (not "
+    "repeated), scale suits the room size, and the room is consistent with the pieces already "
+    "chosen for other rooms. Prefer the stronger set over the single highest-scoring products. "
+    "For each choice, write one short note on how it relates to the other pieces. Then write a "
+    "2-3 sentence room summary a client would read, and give the room's final palette (4-6 colours "
+    "actually present in the chosen products)."
+)
+
+
+def curate_rooms(selection: dict[str, list[Product]], slots: list[Slot], brief: dict, plan: dict | None,
+                 image_cache: dict) -> dict[str, dict]:
+    """Picks one option per item per room so the set works together; returns room notes."""
+    import anthropic
+
+    client = anthropic.Anthropic()
+    notes: dict[str, dict] = {}
+    chosen_so_far: list[str] = []
+    for room in dict.fromkeys(s.room for s in slots):
+        rs = [s for s in slots if s.room == room and selection.get(s.key)]
+        if not rs:
+            continue
+        print(f"   coordinating {room} ({len(rs)} items)")
+        content: list[dict] = [{"type": "text", "text": style_text(brief.get("project", ""), room, rs[0].style)}]
+        if plan:
+            content.append({"type": "text", "text": scheme_text(plan, room)})
+        if chosen_so_far:
+            content.append({"type": "text", "text": "Already chosen for other rooms (stay consistent):\n"
+                            + "\n".join(chosen_so_far[-40:])})
+        for i, s in enumerate(rs):
+            content.append({"type": "text", "text": f"ITEM {i}: {s.category} / {s.item}. "
+                            f"Requirements: {s.requirements or 'none'}."})
+            for j, p in enumerate(selection[s.key]):
+                content += _product_blocks(p, f"  option {i}.{j}:", image_cache)
+        content.append({"type": "text", "text": "Return one selection for every ITEM index."})
+        res = _ask_claude(client, CURATE_SYSTEM, content, CURATE_SCHEMA, f"{room} set")
+        if not res:
+            continue
+        notes[room] = {"summary": res["room_summary"], "palette": res["room_palette"]}
+        for sel in res["selections"]:
+            i, j = sel["item_index"], sel["option_index"]
+            if 0 <= i < len(rs) and 0 <= j < len(selection[rs[i].key]):
+                ps = selection[rs[i].key]
+                pick = ps.pop(j)
+                pick.recommended, pick.cohesion_note = True, sel["note"]
+                ps.insert(0, pick)
+                chosen_so_far.append(f"{room} - {rs[i].item}: {pick.title} ({pick.supplier})")
+    return notes
 
 
 def has_claude_credentials() -> bool:
@@ -580,20 +818,24 @@ def _slug(s: str) -> str:
 
 
 def write_outputs(selection: dict[str, list[Product]], slots: list[Slot], brief: dict, out: Path,
-                  embed_images: bool = False) -> None:
+                  embed_images: bool = False, plan: dict | None = None,
+                  room_notes: dict | None = None, brief_dir: Path = Path(".")) -> None:
     out.mkdir(parents=True, exist_ok=True)
+    room_notes = room_notes or {}
     rows = [p for s in slots for p in selection.get(s.key, [])]
     with open(out / "catalog.json", "w") as f:
-        json.dump({"brief": brief, "products": [asdict(p) for p in rows]}, f, indent=2)
+        json.dump({"brief": brief, "design_plan": plan, "room_notes": room_notes,
+                   "products": [asdict(p) for p in rows]}, f, indent=2)
     with open(out / "catalog.csv", "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["room", "category", "item", "option", "title", "supplier", "price", "currency",
-                     "score", "reason", "url", "image_url"])
+        w.writerow(["room", "category", "item", "option", "recommended", "title", "supplier", "price",
+                    "currency", "score", "reason", "how it fits the set", "url", "image_url"])
         for s in slots:
             for n, p in enumerate(selection.get(s.key, []), 1):
                 score = p.ai_score if p.ai_score is not None else p.keyword_score
-                w.writerow([s.room, s.category, s.item, n, p.title, p.supplier, p.price, p.currency,
-                            score, p.reason, p.url, p.image_url])
+                w.writerow([s.room, s.category, s.item, n, "yes" if p.recommended else "", p.title,
+                            p.supplier, p.price, p.currency, score, p.reason, p.cohesion_note,
+                            p.url, p.image_url])
 
     e = html.escape
     rooms = list(dict.fromkeys(s.room for s in slots))
@@ -622,7 +864,7 @@ def write_outputs(selection: dict[str, list[Product]], slots: list[Slot], brief:
                f'<tfoot><tr><th colspan="{len(CATEGORIES) + 1}">Project estimate*</th>'
                f'<td class="total">{grand:,.0f}</td></tr></tfoot></table>'
                '<p class="footnote">Cells show items sourced / items requested, and the price of the '
-               'first-choice option. *Sum of first choices; excludes items not yet found, delivery and installation.</p>')
+               'first-choice (recommended) option. *Sum of first choices; excludes items not yet found, delivery and installation.</p>')
 
     def img_src(p: Product) -> str:
         if embed_images and p.local_image:
@@ -631,6 +873,11 @@ def write_outputs(selection: dict[str, list[Product]], slots: list[Slot], brief:
             return f"data:{mime};base64," + base64.standard_b64encode(path.read_bytes()).decode()
         return p.local_image or p.image_url
 
+    def swatches(colors: list[dict]) -> str:
+        return '<div class="swatches">' + "".join(
+            f'<span class="sw"><i style="background:{e(c["hex"])}"></i>{e(c["name"])}'
+            f'{"<small>" + e(c["role"]) + "</small>" if c.get("role") else ""}</span>' for c in colors) + "</div>"
+
     def card(p: Product) -> str:
         img = img_src(p)
         score = (f"{p.ai_score:.1f}/10 fit" if p.ai_score is not None
@@ -638,7 +885,8 @@ def write_outputs(selection: dict[str, list[Product]], slots: list[Slot], brief:
         price = f"{p.price:,.2f} {e(p.currency)}" if p.price is not None else "Price on request"
         reason = f'<p class="reason">{e(p.reason)}</p>' if p.reason else ""
         return f"""
-        <article class="card">
+        <article class="card{' rec' if p.recommended else ''}">
+          {'<span class="badge">Recommended set</span>' if p.recommended else ''}
           <a href="{e(p.url)}" target="_blank" rel="noopener"><img src="{e(img)}" alt="{e(p.title)}" loading="lazy"></a>
           <div class="body">
             <p class="supplier">{e(p.supplier)}</p>
@@ -646,6 +894,7 @@ def write_outputs(selection: dict[str, list[Product]], slots: list[Slot], brief:
             <p class="price">{price}</p>
             <p class="score">{e(score)}</p>
             {reason}
+            {f'<p class="fits"><b>Works with the set:</b> {e(p.cohesion_note)}</p>' if p.cohesion_note else ''}
             <a class="link" href="{e(p.url)}" target="_blank" rel="noopener">View on supplier site →</a>
           </div>
         </article>"""
@@ -670,10 +919,53 @@ def write_outputs(selection: dict[str, list[Product]], slots: list[Slot], brief:
         if room_style:
             bits = [", ".join(room_style[k]) for k in ("style_keywords", "colors") if room_style.get(k)]
             style_line = f'<p class="roomstyle">Room style: {e(" · ".join(bits))}</p>' if bits else ""
+        rp = room_plan(plan, room)
+        plan_html = ""
+        if rp:
+            size = (f"{rp['width_m']:g} × {rp['length_m']:g} m · {rp['area_m2']:g} m²"
+                    if rp["dimensions_known"] else "Size not readable from plan")
+            plan_html = (f'<div class="roomplan"><p><b>From the floor plan:</b> {e(size)}'
+                         f'{" — " + e(rp["features"]) if rp["features"] else ""}</p>'
+                         f'<p><b>Size guidance:</b> {e(rp["size_guidance"])}</p></div>')
+        look = ""
+        note = room_notes.get(room)
+        picks = [selection[s.key][0] for s in slots
+                 if s.room == room and selection.get(s.key) and selection[s.key][0].recommended]
+        if note or picks:
+            strip = "".join(f'<figure><img src="{e(img_src(p))}" alt="{e(p.title)}"><figcaption>{e(p.item)}</figcaption></figure>'
+                            for p in picks)
+            look = (f'<div class="look"><h3>The look</h3>'
+                    f'{"<p>" + e(note["summary"]) + "</p>" if note else ""}'
+                    f'{swatches(note["palette"]) if note and note.get("palette") else ""}'
+                    f'{"<div class=strip>" + strip + "</div>" if strip else ""}</div>')
         room_sections.append(f'<section class="room" id="{_slug(room)}"><h2>{e(room)}</h2>'
-                             f'{style_line}{"".join(cat_sections)}</section>')
+                             f'{style_line}{plan_html}{look}{"".join(cat_sections)}</section>')
 
     nav = "".join(f'<a href="#{_slug(r)}">{e(r)}</a>' for r in rooms)
+
+    scheme_html = ""
+    if plan:
+        sc = plan["scheme"]
+        fp = ""
+        if brief.get("floor_plan"):
+            src = (brief_dir / brief["floor_plan"]).resolve()
+            mime = mimetypes.guess_type(src.name)[0] or ""
+            if src.exists() and mime.startswith("image/"):
+                if embed_images:
+                    fp_src = f"data:{mime};base64," + base64.standard_b64encode(src.read_bytes()).decode()
+                else:
+                    (out / ("floor_plan" + src.suffix)).write_bytes(src.read_bytes())
+                    fp_src = "floor_plan" + src.suffix
+                fp = f'<figure class="fp"><img src="{e(fp_src)}" alt="Floor plan"><figcaption>Floor plan</figcaption></figure>'
+        scheme_html = f"""
+<div class="scheme">
+  <div><h2>Design scheme</h2><p>{e(sc['summary'])}</p>
+  {swatches(sc['palette'])}
+  <p class="meta"><b>Wood:</b> {e(sc['wood_tone'])} &middot; <b>Metal:</b> {e(sc['metal_finish'])}</p>
+  <p class="meta"><b>Materials:</b> {e(', '.join(sc['materials']))} &middot; <b>Textures:</b> {e(', '.join(sc['textures']))}</p>
+  <p class="meta"><b>Flow between rooms:</b> {e(sc['flow_notes'])}</p></div>
+  {fp}
+</div>"""
     st = brief.get("style", {})
     doc = f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -714,6 +1006,29 @@ def write_outputs(selection: dict[str, list[Product]], slots: list[Slot], brief:
   .reason {{ margin: 0 0 10px; color: #4a443e; line-height: 1.4; }}
   .link {{ color: #2b2724; }}
   .empty {{ color: #8a7f73; font-family: system-ui, sans-serif; font-size: .88rem; margin: 0 0 8px; }}
+  .scheme {{ margin: 0 6vw 24px; padding: 24px; background: #fff; border: 1px solid #e6dfd4; display: grid;
+             grid-template-columns: 1fr auto; gap: 28px; font-family: system-ui, sans-serif; font-size: .9rem; line-height: 1.5; }}
+  .scheme h2 {{ font-family: Georgia, serif; font-weight: normal; margin: 0 0 6px; }}
+  .scheme .meta {{ margin: 6px 0; color: #4a443e; }}
+  .fp {{ margin: 0; }} .fp img {{ max-width: 360px; max-height: 300px; border: 1px solid #e6dfd4; display: block; }}
+  .fp figcaption {{ font-size: .75rem; color: #8a7f73; margin-top: 4px; }}
+  .swatches {{ display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 12px 0; font-family: system-ui, sans-serif; font-size: .78rem; }}
+  .sw {{ display: flex; align-items: center; gap: 6px; }}
+  .sw i {{ width: 26px; height: 26px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); display: inline-block; }}
+  .sw small {{ color: #8a7f73; margin-left: 2px; }}
+  .roomplan {{ font-family: system-ui, sans-serif; font-size: .88rem; color: #4a443e; margin: 10px 0; }}
+  .roomplan p {{ margin: 3px 0; }}
+  .look {{ background: #fff; border: 1px solid #e6dfd4; padding: 16px 20px; margin: 16px 0 8px; font-family: system-ui, sans-serif; font-size: .9rem; line-height: 1.5; }}
+  .look h3 {{ font-family: Georgia, serif; font-weight: normal; font-size: 1.15rem; margin: 0 0 4px; }}
+  .look p {{ margin: 0 0 6px; }}
+  .strip {{ display: flex; gap: 10px; overflow-x: auto; padding-top: 6px; }}
+  .strip figure {{ margin: 0; flex: 0 0 96px; }} .strip img {{ width: 96px; height: 96px; object-fit: cover; display: block; border: 1px solid #e6dfd4; }}
+  .strip figcaption {{ font-size: .7rem; color: #6b625a; margin-top: 3px; }}
+  .card {{ position: relative; }}
+  .card.rec {{ border: 2px solid #5d7a5a; }}
+  .badge {{ position: absolute; top: 10px; left: 10px; background: #5d7a5a; color: #fff; font-family: system-ui, sans-serif;
+           font-size: .7rem; letter-spacing: .04em; padding: 3px 8px; border-radius: 3px; }}
+  .fits {{ margin: 0 0 10px; color: #4a443e; line-height: 1.4; }}
   @media print {{ nav {{ display: none; }} .room {{ break-before: page; }} }}
 </style></head>
 <body>
@@ -723,6 +1038,7 @@ def write_outputs(selection: dict[str, list[Product]], slots: list[Slot], brief:
   <p>Palette: {e(', '.join(st.get('colors', [])))} &middot; Materials: {e(', '.join(st.get('materials', [])))}</p>
   <p>Generated {time.strftime('%Y-%m-%d %H:%M')} - prices and stock should be confirmed with suppliers.</p>
 </header>
+{scheme_html}
 <nav><a href="#overview">Overview</a>{nav}</nav>
 <div class="overview" id="overview"><h2 style="font-weight:normal">Overview</h2>{summary}</div>
 {''.join(room_sections)}
@@ -744,6 +1060,8 @@ def main() -> int:
     ap.add_argument("--delay", type=float, default=1.0, help="seconds between requests to a site")
     ap.add_argument("--embed-images", action="store_true",
                     help="put images inside catalog.html so it is a single file you can email")
+    ap.add_argument("--design-plan", help="reuse a saved design_plan.json (floor plan reading + colour "
+                    "scheme) instead of asking Claude again; edit it to lock the scheme across runs")
     args = ap.parse_args()
 
     brief_path = Path(args.brief)
@@ -772,16 +1090,31 @@ def main() -> int:
 
     image_cache: dict = {}
     use_ai = not args.no_ai and has_claude_credentials()
+    out.mkdir(parents=True, exist_ok=True)
+
+    plan = None
+    if args.design_plan:
+        plan = json.loads(Path(args.design_plan).read_text())
+        print(f"   using saved design plan {args.design_plan}")
+    elif use_ai:
+        what = "reading the floor plan and " if brief.get("floor_plan") else ""
+        print(f"   Claude is {what}setting the house design scheme")
+        plan = make_design_plan(brief, fetcher, brief_path.parent)
+        if plan:
+            (out / "design_plan.json").write_text(json.dumps(plan, indent=2))
+            for r in plan["rooms"]:
+                size = f"{r['width_m']:g} x {r['length_m']:g} m" if r["dimensions_known"] else "size not readable"
+                print(f"     {r['room']}: {size}" + ("" if r["found_on_plan"] else " (not on plan)"))
     shortlist = [p for s in slots for p in by_slot.get(s.key, [])[: s.ai_candidates]]
     print(f"   downloading {len(shortlist)} product images")
     download_images(shortlist, fetcher, out / "images", image_cache)
 
     if use_ai:
         calls = sum(1 for s in slots if by_slot.get(s.key))
-        print(f"3. Claude is judging visual fit ({calls} requests)")
-        ai_judge(by_slot, slots, brief, fetcher, image_cache, brief_path.parent)
+        print(f"3. Claude is scoring fit with the room, size and scheme ({calls} requests)")
+        ai_judge(by_slot, slots, brief, plan, fetcher, image_cache, brief_path.parent)
     else:
-        print("3. Skipping AI judging (--no-ai, or no Claude credentials / SDK) - keyword ranking only")
+        print("3. Skipping AI steps (--no-ai, or no Claude credentials / SDK) - keyword ranking only")
 
     selection = {}
     for s in slots:
@@ -790,8 +1123,14 @@ def main() -> int:
             ps = [p for p in ps if p.ai_score is None or p.ai_score >= s.min_score]
         selection[s.key] = ps[: s.count]
 
+    room_notes: dict = {}
+    if use_ai:
+        print("   Claude is coordinating each room so the pieces work together")
+        room_notes = curate_rooms(selection, slots, brief, plan, image_cache)
+
     print("4. Writing catalog")
-    write_outputs(selection, slots, brief, out, embed_images=args.embed_images)
+    write_outputs(selection, slots, brief, out, embed_images=args.embed_images,
+                  plan=plan, room_notes=room_notes, brief_dir=brief_path.parent)
     total = sum(len(v) for v in selection.values())
     print(f"Done: {total} product options -> {out / 'catalog.html'}")
     return 0

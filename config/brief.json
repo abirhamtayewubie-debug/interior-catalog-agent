@@ -1,6 +1,8 @@
 {
   "_help": "Edit freely. Remove items you don't need, set \"enabled\": false to skip a room. A room's \"style\" replaces any project style key it sets. A room's \"exclude_keywords\" applies to every item in it. Item fields: item (label), query (search term, defaults to item), keywords (one must appear in the product name/type), exclude_keywords, budget_max, count, requirements (free text Claude reads), min_score.",
   "project": "Family Home - Warm Japandi",
+  "floor_plan": "",
+  "_floor_plan_help": "Path (relative to this file) to your floor plan: JPG/PNG/WebP under 4.5 MB, or a PDF. Claude reads room sizes, doors and windows from it. You can also add \"dimensions\": \"4.2 x 5.0 m\" to any room to state its size yourself.",
   "style": {
     "style_keywords": [
       "japandi",

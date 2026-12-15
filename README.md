@@ -11,12 +11,20 @@ You describe a home **room by room**. Each room's items are grouped into six cat
 
 The starter brief (`config/brief.json`) already lists typical items for 10 rooms: Living Room, Dining Room, Master Bedroom, Children's Bedroom, Guest Bedroom, Kitchen, Bathroom, Master Bathroom, Entrance / Foyer and Family Room. That's 161 items to edit or delete.
 
-For every item, the agent:
+How the agent works:
 
-1. **Collects** products from your supplier websites
-2. **Filters** them against your brief (category, budget, stock, words to avoid)
-3. **Judges** the shortlist with Claude, which looks at each product's **photo** and your mood board and gives a 0–10 fit score with a one-line reason
-4. **Builds a catalog**: `output/catalog.html`, organized Room → Category → Item, with an overview table (items found per room and category, and a cost estimate) and product cards with images, prices and links. It also writes `catalog.csv`, `catalog.json` and the downloaded images in `output/images/`
+1. **Collects** products from your supplier websites.
+2. **Filters** them against the brief (category, budget, stock, words to avoid).
+3. **Reads your floor plan and sets one design scheme.** Claude reads each room's size, doors and windows, and gives size guidance (maximum sofa width, rug size, bed size, clearances). It then sets one palette (with hex colors), one wood tone, one metal finish, and core materials for the whole house, so every room feels like the same home. The result is saved as `output/design_plan.json`.
+4. **Scores each product.** Claude looks at each product's **photo** and scores it 0–10 against the room's brief, the house scheme and the room's real size.
+5. **Coordinates each room.** Claude looks at all the shortlisted options in a room together and picks **one coordinated set**: matching wood and metal, colors from the palette, layered textures, the right scale. Each room also stays consistent with the rooms already chosen.
+6. **Builds the catalog**: `output/catalog.html`, organized Room → Category → Item. It has:
+   - The design scheme (palette swatches, materials and floor plan).
+   - An overview table with a cost estimate.
+   - For each room, its size from the plan and a **"The look"** panel: the room's palette, a short summary and a strip of the recommended pieces side by side.
+   - Product cards. The recommended pieces are marked **Recommended set**, with a note on how each works with the rest.
+
+   It also writes `catalog.csv`, `catalog.json` and the downloaded images in `output/images/`
 
 ## Setup
 
@@ -45,10 +53,18 @@ To get a single `catalog.html` with the images inside it (easy to email to a cli
 
 ```bash
 python demo/mock_store.py          # terminal 1: two fake supplier sites
-python agent.py --suppliers config/suppliers.demo.json --delay 0   # terminal 2
+python agent.py --brief demo/brief.demo.json --suppliers config/suppliers.demo.json --delay 0   # terminal 2
 ```
 
 ## Configure
+
+**Floor plan:** put your plan next to the brief and set `"floor_plan": "my_plan.png"` (JPG/PNG/WebP under 4.5 MB, or a PDF). Plans with written room dimensions or a scale bar work best. If a size can't be read, the catalog says so. You can also state a room's size yourself with `"dimensions": "4.2 x 5.0 m"` on that room.
+
+**Keeping the scheme locked:** each run saves `output/design_plan.json`. Check it, edit it if you like (colors, sizes, guidance), then reuse it so later runs, including room-by-room runs, use exactly the same scheme:
+
+```bash
+python agent.py --rooms "Kitchen" --design-plan output/design_plan.json
+```
 
 **`config/brief.json`**: one file per project.
 
@@ -115,5 +131,5 @@ Run on a schedule (cron, Windows Task Scheduler, or a GitHub Action) to refresh 
 - **Sites that load products with JavaScript** or block bots won't return results with this simple fetcher. Those need a headless browser (Playwright) adapter. That's a good next step if one of your key suppliers needs it.
 - **Images** are linked from the supplier and also downloaded for your own presentations; don't republish them publicly without permission.
 - **Prices and stock change**, so confirm them before sending a catalog to a client.
-- **Cost:** one Claude request per item that has candidates, with up to 6 product photos each. The full 10-room brief is up to about 160 requests. Use `--rooms` to run one room at a time, or `--no-ai` for a quick keyword-only draft.
+- **Cost:** one request for the floor plan and scheme, one per item that has candidates (up to 6 product photos each), and one per room to coordinate the set. The full 10-room brief is up to about 170 requests. Use `--rooms` to run one room at a time, or `--no-ai` for a quick keyword-only draft.
 - **Finishes and fixtures** (tiles, countertops, cabinets, sanitaryware) often come from specialist suppliers, so add those suppliers too. Empty items show as "Not found yet" and are counted in the overview.

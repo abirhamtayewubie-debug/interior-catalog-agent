@@ -1,0 +1,1796 @@
+{
+  "_help": "Edit freely. Remove items you don't need, set \"enabled\": false to skip a room. A room's \"style\" replaces any project style key it sets. A room's \"exclude_keywords\" applies to every item in it. Item fields: item (label), query (search term, defaults to item), keywords (one must appear in the product name/type), exclude_keywords, budget_max, count, requirements (free text Claude reads), min_score.",
+  "project": "Family Home - Warm Japandi",
+  "floor_plan": "floor_plan_sample.png",
+  "_floor_plan_help": "Path (relative to this file) to your floor plan: JPG/PNG/WebP under 4.5 MB, or a PDF. Claude reads room sizes, doors and windows from it. You can also add \"dimensions\": \"4.2 x 5.0 m\" to any room to state its size yourself.",
+  "style": {
+    "style_keywords": [
+      "japandi",
+      "minimal",
+      "scandinavian",
+      "natural",
+      "organic",
+      "low-profile"
+    ],
+    "colors": [
+      "oak",
+      "walnut",
+      "beige",
+      "cream",
+      "sand",
+      "ivory",
+      "black",
+      "natural"
+    ],
+    "materials": [
+      "oak",
+      "walnut",
+      "linen",
+      "boucle",
+      "rattan",
+      "wool",
+      "jute",
+      "ceramic",
+      "paper",
+      "stone",
+      "travertine"
+    ],
+    "avoid": [
+      "glossy",
+      "chrome",
+      "velvet",
+      "neon",
+      "plastic",
+      "tufted",
+      "mirrored"
+    ],
+    "strict_avoid": true,
+    "notes": "Calm, warm, uncluttered. Low furniture, rounded edges, matte finishes, light oak floors throughout."
+  },
+  "defaults": {
+    "count": 3,
+    "min_score": 6,
+    "ai_candidates": 6
+  },
+  "mood_board_images": [],
+  "rooms": [
+    {
+      "name": "Living Room",
+      "enabled": true,
+      "exclude_keywords": [
+        "kids",
+        "children",
+        "baby",
+        "nursery"
+      ],
+      "mood_board_images": [],
+      "categories": {
+        "Furniture": [
+          {
+            "item": "Sofa",
+            "keywords": [
+              "sofa",
+              "couch"
+            ],
+            "budget_max": 2500,
+            "requirements": "3-seater, max 230 cm wide, light neutral fabric"
+          },
+          {
+            "item": "Coffee table",
+            "keywords": [
+              "coffee table"
+            ],
+            "budget_max": 800,
+            "requirements": "solid wood, round or soft-edged"
+          },
+          {
+            "item": "Lounge chair",
+            "keywords": [
+              "lounge chair",
+              "armchair",
+              "accent chair"
+            ],
+            "budget_max": 1200
+          },
+          {
+            "item": "TV / media unit",
+            "keywords": [
+              "media unit",
+              "tv unit",
+              "tv stand",
+              "media console"
+            ],
+            "budget_max": 1200
+          }
+        ],
+        "Fixtures & Fittings": [
+          {
+            "item": "Built-in shelving",
+            "keywords": [
+              "shelving",
+              "shelf",
+              "bookcase"
+            ],
+            "budget_max": 900
+          }
+        ],
+        "Appliances & Equipment": [
+          {
+            "item": "Television",
+            "keywords": [
+              "tv",
+              "television"
+            ],
+            "exclude_keywords": [
+              "tv stand",
+              "tv unit"
+            ],
+            "budget_max": 2000,
+            "requirements": "55-65 inch, slim bezel"
+          }
+        ],
+        "Finishes & Materials": [
+          {
+            "item": "Flooring",
+            "keywords": [
+              "flooring",
+              "floor tile",
+              "plank"
+            ],
+            "requirements": "light oak look, matte"
+          },
+          {
+            "item": "Wall paint",
+            "keywords": [
+              "paint"
+            ],
+            "requirements": "warm white / greige, matte"
+          }
+        ],
+        "Lighting & Electrical": [
+          {
+            "item": "Ceiling light",
+            "keywords": [
+              "ceiling light",
+              "pendant",
+              "chandelier"
+            ],
+            "budget_max": 600
+          },
+          {
+            "item": "Floor lamp",
+            "keywords": [
+              "floor lamp"
+            ],
+            "budget_max": 400
+          },
+          {
+            "item": "Wall light",
+            "keywords": [
+              "wall light",
+              "sconce"
+            ],
+            "budget_max": 300
+          },
+          {
+            "item": "Switches & sockets",
+            "query": "light switch",
+            "keywords": [
+              "switch",
+              "socket",
+              "outlet"
+            ],
+            "budget_max": 60,
+            "requirements": "matte finish matching the room's hardware"
+          }
+        ],
+        "Decor & Soft Furnishings": [
+          {
+            "item": "Rug",
+            "keywords": [
+              "rug"
+            ],
+            "budget_max": 900,
+            "requirements": "approx 200 x 300 cm, low pile"
+          },
+          {
+            "item": "Curtains",
+            "keywords": [
+              "curtain",
+              "drape"
+            ],
+            "budget_max": 400,
+            "requirements": "linen, floor length"
+          },
+          {
+            "item": "Cushions",
+            "keywords": [
+              "cushion",
+              "pillow"
+            ],
+            "budget_max": 120
+          },
+          {
+            "item": "Wall art",
+            "keywords": [
+              "art",
+              "print",
+              "artwork"
+            ],
+            "budget_max": 500
+          },
+          {
+            "item": "Plant & planter",
+            "keywords": [
+              "planter",
+              "plant",
+              "pot"
+            ],
+            "budget_max": 200
+          }
+        ]
+      }
+    },
+    {
+      "name": "Dining Room",
+      "enabled": true,
+      "exclude_keywords": [
+        "kids",
+        "children",
+        "baby",
+        "nursery"
+      ],
+      "mood_board_images": [],
+      "categories": {
+        "Furniture": [
+          {
+            "item": "Dining table",
+            "keywords": [
+              "dining table"
+            ],
+            "budget_max": 2000,
+            "requirements": "seats 6, solid wood"
+          },
+          {
+            "item": "Dining chairs",
+            "keywords": [
+              "dining chair"
+            ],
+            "budget_max": 350,
+            "requirements": "price per chair"
+          },
+          {
+            "item": "Sideboard",
+            "keywords": [
+              "sideboard",
+              "buffet",
+              "credenza"
+            ],
+            "budget_max": 1800
+          }
+        ],
+        "Fixtures & Fittings": [
+          {
+            "item": "Display cabinet / built-in",
+            "keywords": [
+              "display cabinet",
+              "cabinet",
+              "hutch"
+            ],
+            "budget_max": 1500
+          }
+        ],
+        "Appliances & Equipment": [],
+        "Finishes & Materials": [
+          {
+            "item": "Flooring",
+            "keywords": [
+              "flooring",
+              "floor tile",
+              "plank"
+            ]
+          },
+          {
+            "item": "Wall paint",
+            "keywords": [
+              "paint"
+            ]
+          }
+        ],
+        "Lighting & Electrical": [
+          {
+            "item": "Pendant over table",
+            "keywords": [
+              "pendant",
+              "chandelier"
+            ],
+            "budget_max": 900,
+            "requirements": "linear or large single pendant"
+          },
+          {
+            "item": "Wall light",
+            "keywords": [
+              "wall light",
+              "sconce"
+            ],
+            "budget_max": 300
+          },
+          {
+            "item": "Switches & sockets",
+            "query": "light switch",
+            "keywords": [
+              "switch",
+              "socket",
+              "outlet"
+            ],
+            "budget_max": 60,
+            "requirements": "matte finish matching the room's hardware"
+          }
+        ],
+        "Decor & Soft Furnishings": [
+          {
+            "item": "Rug",
+            "keywords": [
+              "rug"
+            ],
+            "budget_max": 900,
+            "requirements": "extends 60 cm beyond the table"
+          },
+          {
+            "item": "Curtains",
+            "keywords": [
+              "curtain",
+              "drape"
+            ],
+            "budget_max": 400
+          },
+          {
+            "item": "Tableware & centrepiece",
+            "keywords": [
+              "vase",
+              "bowl",
+              "centerpiece",
+              "centrepiece"
+            ],
+            "budget_max": 200
+          },
+          {
+            "item": "Wall art",
+            "keywords": [
+              "art",
+              "print",
+              "artwork",
+              "mirror"
+            ],
+            "budget_max": 600
+          }
+        ]
+      }
+    },
+    {
+      "name": "Master Bedroom",
+      "enabled": true,
+      "exclude_keywords": [
+        "kids",
+        "children",
+        "baby",
+        "nursery"
+      ],
+      "mood_board_images": [],
+      "categories": {
+        "Furniture": [
+          {
+            "item": "Bed frame",
+            "keywords": [
+              "bed frame",
+              "bed"
+            ],
+            "exclude_keywords": [
+              "bedside",
+              "bed linen",
+              "bedding",
+              "bed cover"
+            ],
+            "budget_max": 2500,
+            "requirements": "king size, upholstered or solid wood"
+          },
+          {
+            "item": "Bedside tables",
+            "keywords": [
+              "bedside table",
+              "nightstand"
+            ],
+            "budget_max": 400
+          },
+          {
+            "item": "Dresser",
+            "keywords": [
+              "dresser",
+              "chest of drawers"
+            ],
+            "budget_max": 1500
+          },
+          {
+            "item": "Bench / armchair",
+            "keywords": [
+              "bench",
+              "armchair",
+              "lounge chair"
+            ],
+            "budget_max": 800
+          }
+        ],
+        "Fixtures & Fittings": [
+          {
+            "item": "Wardrobe / closet system",
+            "keywords": [
+              "wardrobe",
+              "closet"
+            ],
+            "budget_max": 3000
+          }
+        ],
+        "Appliances & Equipment": [
+          {
+            "item": "Television",
+            "keywords": [
+              "tv",
+              "television"
+            ],
+            "exclude_keywords": [
+              "tv stand",
+              "tv unit"
+            ],
+            "budget_max": 1500
+          }
+        ],
+        "Finishes & Materials": [
+          {
+            "item": "Flooring",
+            "keywords": [
+              "flooring",
+              "plank",
+              "carpet"
+            ]
+          },
+          {
+            "item": "Wall paint / wallpaper",
+            "keywords": [
+              "paint",
+              "wallpaper"
+            ]
+          }
+        ],
+        "Lighting & Electrical": [
+          {
+            "item": "Ceiling light",
+            "keywords": [
+              "ceiling light",
+              "pendant",
+              "flush mount"
+            ],
+            "budget_max": 600
+          },
+          {
+            "item": "Bedside lamps / wall lights",
+            "keywords": [
+              "table lamp",
+              "bedside lamp",
+              "wall light",
+              "sconce"
+            ],
+            "budget_max": 300
+          },
+          {
+            "item": "Switches & sockets",
+            "query": "light switch",
+            "keywords": [
+              "switch",
+              "socket",
+              "outlet"
+            ],
+            "budget_max": 60,
+            "requirements": "matte finish matching the room's hardware"
+          }
+        ],
+        "Decor & Soft Furnishings": [
+          {
+            "item": "Bedding",
+            "keywords": [
+              "duvet cover",
+              "bedding",
+              "bed linen",
+              "sheet set"
+            ],
+            "budget_max": 400,
+            "requirements": "linen or cotton"
+          },
+          {
+            "item": "Rug",
+            "keywords": [
+              "rug"
+            ],
+            "budget_max": 900
+          },
+          {
+            "item": "Curtains (blackout)",
+            "keywords": [
+              "curtain",
+              "drape",
+              "blind"
+            ],
+            "budget_max": 500,
+            "requirements": "blackout lining"
+          },
+          {
+            "item": "Cushions & throw",
+            "keywords": [
+              "cushion",
+              "throw",
+              "pillow"
+            ],
+            "budget_max": 200
+          },
+          {
+            "item": "Wall art",
+            "keywords": [
+              "art",
+              "print",
+              "artwork"
+            ],
+            "budget_max": 600
+          }
+        ]
+      }
+    },
+    {
+      "name": "Children's Bedroom",
+      "enabled": true,
+      "style": {
+        "style_keywords": [
+          "playful",
+          "natural",
+          "soft",
+          "rounded",
+          "kids",
+          "children"
+        ],
+        "colors": [
+          "sage",
+          "sky blue",
+          "blush",
+          "mustard",
+          "white",
+          "natural",
+          "oak"
+        ],
+        "avoid": [
+          "glass",
+          "sharp",
+          "glossy",
+          "chrome",
+          "velvet"
+        ],
+        "notes": "Durable, washable, child-safe (rounded edges, stable, low VOC). Room should grow with the child."
+      },
+      "mood_board_images": [],
+      "categories": {
+        "Furniture": [
+          {
+            "item": "Kids bed",
+            "keywords": [
+              "kids bed",
+              "single bed",
+              "bunk bed",
+              "bed"
+            ],
+            "exclude_keywords": [
+              "bedside",
+              "bedding"
+            ],
+            "budget_max": 1200,
+            "requirements": "single, low height or with guard rail"
+          },
+          {
+            "item": "Desk & chair",
+            "keywords": [
+              "desk",
+              "kids chair"
+            ],
+            "budget_max": 600
+          },
+          {
+            "item": "Storage / toy storage",
+            "keywords": [
+              "toy storage",
+              "storage",
+              "bookcase",
+              "shelf"
+            ],
+            "budget_max": 500
+          }
+        ],
+        "Fixtures & Fittings": [
+          {
+            "item": "Wardrobe",
+            "keywords": [
+              "wardrobe"
+            ],
+            "budget_max": 1200
+          }
+        ],
+        "Appliances & Equipment": [],
+        "Finishes & Materials": [
+          {
+            "item": "Flooring",
+            "keywords": [
+              "flooring",
+              "plank",
+              "carpet"
+            ]
+          },
+          {
+            "item": "Wall paint / wallpaper",
+            "keywords": [
+              "paint",
+              "wallpaper"
+            ],
+            "requirements": "washable"
+          }
+        ],
+        "Lighting & Electrical": [
+          {
+            "item": "Ceiling light",
+            "keywords": [
+              "ceiling light",
+              "pendant",
+              "flush mount"
+            ],
+            "budget_max": 300
+          },
+          {
+            "item": "Night light / desk lamp",
+            "keywords": [
+              "night light",
+              "desk lamp",
+              "table lamp"
+            ],
+            "budget_max": 120
+          },
+          {
+            "item": "Switches & sockets",
+            "query": "light switch",
+            "keywords": [
+              "switch",
+              "socket",
+              "outlet"
+            ],
+            "budget_max": 60,
+            "requirements": "matte finish matching the room's hardware"
+          }
+        ],
+        "Decor & Soft Furnishings": [
+          {
+            "item": "Bedding",
+            "keywords": [
+              "bedding",
+              "duvet cover",
+              "kids bedding"
+            ],
+            "budget_max": 150
+          },
+          {
+            "item": "Play rug",
+            "keywords": [
+              "rug",
+              "play mat"
+            ],
+            "budget_max": 400,
+            "requirements": "washable"
+          },
+          {
+            "item": "Curtains",
+            "keywords": [
+              "curtain",
+              "blind"
+            ],
+            "budget_max": 300,
+            "requirements": "blackout"
+          },
+          {
+            "item": "Wall decor",
+            "keywords": [
+              "wall decal",
+              "print",
+              "art"
+            ],
+            "budget_max": 200
+          }
+        ]
+      }
+    },
+    {
+      "name": "Guest Bedroom",
+      "enabled": true,
+      "exclude_keywords": [
+        "kids",
+        "children",
+        "baby",
+        "nursery"
+      ],
+      "mood_board_images": [],
+      "categories": {
+        "Furniture": [
+          {
+            "item": "Bed frame",
+            "keywords": [
+              "bed frame",
+              "bed"
+            ],
+            "exclude_keywords": [
+              "bedside",
+              "bedding"
+            ],
+            "budget_max": 1500,
+            "requirements": "queen size"
+          },
+          {
+            "item": "Bedside tables",
+            "keywords": [
+              "bedside table",
+              "nightstand"
+            ],
+            "budget_max": 300
+          },
+          {
+            "item": "Luggage bench / chair",
+            "keywords": [
+              "bench",
+              "chair"
+            ],
+            "budget_max": 400
+          }
+        ],
+        "Fixtures & Fittings": [
+          {
+            "item": "Wardrobe",
+            "keywords": [
+              "wardrobe",
+              "closet"
+            ],
+            "budget_max": 1500
+          }
+        ],
+        "Appliances & Equipment": [],
+        "Finishes & Materials": [
+          {
+            "item": "Flooring",
+            "keywords": [
+              "flooring",
+              "plank",
+              "carpet"
+            ]
+          },
+          {
+            "item": "Wall paint",
+            "keywords": [
+              "paint"
+            ]
+          }
+        ],
+        "Lighting & Electrical": [
+          {
+            "item": "Ceiling light",
+            "keywords": [
+              "ceiling light",
+              "pendant",
+              "flush mount"
+            ],
+            "budget_max": 400
+          },
+          {
+            "item": "Bedside lamps",
+            "keywords": [
+              "table lamp",
+              "bedside lamp",
+              "wall light"
+            ],
+            "budget_max": 200
+          },
+          {
+            "item": "Switches & sockets",
+            "query": "light switch",
+            "keywords": [
+              "switch",
+              "socket",
+              "outlet"
+            ],
+            "budget_max": 60,
+            "requirements": "matte finish matching the room's hardware"
+          }
+        ],
+        "Decor & Soft Furnishings": [
+          {
+            "item": "Bedding",
+            "keywords": [
+              "bedding",
+              "duvet cover",
+              "sheet set"
+            ],
+            "budget_max": 300
+          },
+          {
+            "item": "Rug",
+            "keywords": [
+              "rug"
+            ],
+            "budget_max": 600
+          },
+          {
+            "item": "Curtains",
+            "keywords": [
+              "curtain",
+              "blind"
+            ],
+            "budget_max": 400
+          },
+          {
+            "item": "Wall art",
+            "keywords": [
+              "art",
+              "print",
+              "mirror"
+            ],
+            "budget_max": 400
+          }
+        ]
+      }
+    },
+    {
+      "name": "Kitchen",
+      "enabled": true,
+      "exclude_keywords": [
+        "kids",
+        "children",
+        "baby",
+        "nursery"
+      ],
+      "mood_board_images": [],
+      "categories": {
+        "Furniture": [
+          {
+            "item": "Bar / counter stools",
+            "keywords": [
+              "stool"
+            ],
+            "budget_max": 400,
+            "requirements": "counter height ~65 cm"
+          },
+          {
+            "item": "Breakfast table",
+            "keywords": [
+              "dining table",
+              "bistro table",
+              "kitchen table"
+            ],
+            "budget_max": 900
+          }
+        ],
+        "Fixtures & Fittings": [
+          {
+            "item": "Kitchen cabinets",
+            "keywords": [
+              "kitchen cabinet",
+              "cabinet"
+            ],
+            "requirements": "matte, handleless or slim pulls"
+          },
+          {
+            "item": "Kitchen sink",
+            "keywords": [
+              "sink"
+            ],
+            "budget_max": 800,
+            "requirements": "undermount",
+            "exclude_keywords": [
+              "basin",
+              "bath ",
+              "bathroom",
+              "shower"
+            ]
+          },
+          {
+            "item": "Kitchen faucet",
+            "keywords": [
+              "faucet",
+              "mixer",
+              "tap"
+            ],
+            "budget_max": 500,
+            "requirements": "pull-down, matte black or brushed",
+            "exclude_keywords": [
+              "basin",
+              "bath ",
+              "bathroom",
+              "shower"
+            ]
+          },
+          {
+            "item": "Cabinet hardware",
+            "keywords": [
+              "handle",
+              "pull",
+              "knob"
+            ],
+            "budget_max": 40
+          }
+        ],
+        "Appliances & Equipment": [
+          {
+            "item": "Refrigerator",
+            "keywords": [
+              "refrigerator",
+              "fridge"
+            ],
+            "budget_max": 3500
+          },
+          {
+            "item": "Oven",
+            "keywords": [
+              "oven"
+            ],
+            "exclude_keywords": [
+              "microwave"
+            ],
+            "budget_max": 2500
+          },
+          {
+            "item": "Cooktop / hob",
+            "keywords": [
+              "cooktop",
+              "hob",
+              "induction"
+            ],
+            "budget_max": 2000
+          },
+          {
+            "item": "Range hood",
+            "keywords": [
+              "range hood",
+              "extractor",
+              "cooker hood"
+            ],
+            "budget_max": 1500
+          },
+          {
+            "item": "Dishwasher",
+            "keywords": [
+              "dishwasher"
+            ],
+            "budget_max": 1500
+          },
+          {
+            "item": "Microwave",
+            "keywords": [
+              "microwave"
+            ],
+            "budget_max": 600
+          }
+        ],
+        "Finishes & Materials": [
+          {
+            "item": "Countertop",
+            "keywords": [
+              "countertop",
+              "worktop",
+              "quartz"
+            ]
+          },
+          {
+            "item": "Backsplash tile",
+            "keywords": [
+              "backsplash",
+              "wall tile",
+              "zellige"
+            ]
+          },
+          {
+            "item": "Floor tile",
+            "keywords": [
+              "floor tile",
+              "tile"
+            ],
+            "requirements": "slip-resistant",
+            "exclude_keywords": [
+              "backsplash",
+              "wall tile"
+            ]
+          }
+        ],
+        "Lighting & Electrical": [
+          {
+            "item": "Pendants over island",
+            "keywords": [
+              "pendant"
+            ],
+            "budget_max": 400
+          },
+          {
+            "item": "Under-cabinet lighting",
+            "keywords": [
+              "under cabinet",
+              "led strip"
+            ],
+            "budget_max": 200
+          },
+          {
+            "item": "Recessed / ceiling lights",
+            "keywords": [
+              "downlight",
+              "recessed",
+              "ceiling light"
+            ],
+            "budget_max": 150
+          },
+          {
+            "item": "Switches & sockets",
+            "query": "light switch",
+            "keywords": [
+              "switch",
+              "socket",
+              "outlet"
+            ],
+            "budget_max": 60,
+            "requirements": "matte finish matching the room's hardware"
+          }
+        ],
+        "Decor & Soft Furnishings": [
+          {
+            "item": "Kitchen textiles",
+            "keywords": [
+              "tea towel",
+              "runner",
+              "kitchen rug"
+            ],
+            "budget_max": 80
+          },
+          {
+            "item": "Accessories",
+            "keywords": [
+              "canister",
+              "utensil holder",
+              "fruit bowl",
+              "board"
+            ],
+            "budget_max": 100
+          },
+          {
+            "item": "Herb planters",
+            "keywords": [
+              "planter",
+              "plant",
+              "pot"
+            ],
+            "budget_max": 80
+          }
+        ]
+      }
+    },
+    {
+      "name": "Bathroom",
+      "enabled": true,
+      "exclude_keywords": [
+        "kids",
+        "children",
+        "baby",
+        "nursery"
+      ],
+      "mood_board_images": [],
+      "categories": {
+        "Furniture": [
+          {
+            "item": "Vanity unit",
+            "keywords": [
+              "vanity"
+            ],
+            "budget_max": 1200,
+            "requirements": "wall-hung, moisture resistant"
+          }
+        ],
+        "Fixtures & Fittings": [
+          {
+            "item": "Toilet",
+            "keywords": [
+              "toilet",
+              "wc"
+            ],
+            "budget_max": 900,
+            "requirements": "wall-hung"
+          },
+          {
+            "item": "Washbasin",
+            "keywords": [
+              "basin",
+              "sink"
+            ],
+            "budget_max": 500,
+            "exclude_keywords": [
+              "kitchen"
+            ]
+          },
+          {
+            "item": "Basin faucet",
+            "keywords": [
+              "faucet",
+              "mixer",
+              "tap"
+            ],
+            "budget_max": 300,
+            "exclude_keywords": [
+              "kitchen"
+            ]
+          },
+          {
+            "item": "Shower set",
+            "keywords": [
+              "shower"
+            ],
+            "budget_max": 700,
+            "requirements": "rain shower + hand shower"
+          },
+          {
+            "item": "Towel rail & accessories",
+            "keywords": [
+              "towel rail",
+              "towel bar",
+              "robe hook",
+              "toilet roll holder"
+            ],
+            "budget_max": 150
+          }
+        ],
+        "Appliances & Equipment": [
+          {
+            "item": "Exhaust fan",
+            "keywords": [
+              "exhaust fan",
+              "extractor fan",
+              "bathroom fan"
+            ],
+            "budget_max": 250
+          }
+        ],
+        "Finishes & Materials": [
+          {
+            "item": "Floor tile",
+            "keywords": [
+              "floor tile",
+              "tile"
+            ],
+            "requirements": "slip-resistant R10+",
+            "exclude_keywords": [
+              "backsplash",
+              "wall tile"
+            ]
+          },
+          {
+            "item": "Wall tile",
+            "keywords": [
+              "wall tile",
+              "tile"
+            ],
+            "exclude_keywords": [
+              "floor tile"
+            ]
+          }
+        ],
+        "Lighting & Electrical": [
+          {
+            "item": "Mirror light / vanity light",
+            "keywords": [
+              "vanity light",
+              "mirror light",
+              "wall light"
+            ],
+            "budget_max": 250,
+            "requirements": "IP44 rated"
+          },
+          {
+            "item": "Ceiling light",
+            "keywords": [
+              "ceiling light",
+              "downlight"
+            ],
+            "budget_max": 150,
+            "requirements": "IP65 rated"
+          },
+          {
+            "item": "Switches & sockets",
+            "query": "light switch",
+            "keywords": [
+              "switch",
+              "socket",
+              "outlet"
+            ],
+            "budget_max": 60,
+            "requirements": "matte finish matching the room's hardware"
+          }
+        ],
+        "Decor & Soft Furnishings": [
+          {
+            "item": "Mirror",
+            "keywords": [
+              "mirror"
+            ],
+            "budget_max": 400
+          },
+          {
+            "item": "Towels",
+            "keywords": [
+              "towel"
+            ],
+            "exclude_keywords": [
+              "towel rail",
+              "towel bar"
+            ],
+            "budget_max": 100
+          },
+          {
+            "item": "Bath mat",
+            "keywords": [
+              "bath mat"
+            ],
+            "budget_max": 60
+          },
+          {
+            "item": "Bath accessories",
+            "keywords": [
+              "soap dispenser",
+              "tumbler",
+              "tray",
+              "basket"
+            ],
+            "budget_max": 80
+          }
+        ]
+      }
+    },
+    {
+      "name": "Master Bathroom",
+      "enabled": true,
+      "exclude_keywords": [
+        "kids",
+        "children",
+        "baby",
+        "nursery"
+      ],
+      "mood_board_images": [],
+      "categories": {
+        "Furniture": [
+          {
+            "item": "Double vanity",
+            "keywords": [
+              "double vanity",
+              "vanity"
+            ],
+            "budget_max": 2500,
+            "requirements": "wall-hung, 120-150 cm"
+          }
+        ],
+        "Fixtures & Fittings": [
+          {
+            "item": "Freestanding bathtub",
+            "keywords": [
+              "bathtub",
+              "bath tub",
+              "freestanding bath"
+            ],
+            "budget_max": 3000
+          },
+          {
+            "item": "Bath filler",
+            "keywords": [
+              "bath filler",
+              "tub filler",
+              "bath mixer"
+            ],
+            "budget_max": 900
+          },
+          {
+            "item": "Toilet",
+            "keywords": [
+              "toilet",
+              "wc"
+            ],
+            "budget_max": 1200
+          },
+          {
+            "item": "Washbasins",
+            "keywords": [
+              "basin",
+              "sink"
+            ],
+            "budget_max": 600,
+            "exclude_keywords": [
+              "kitchen"
+            ]
+          },
+          {
+            "item": "Basin faucets",
+            "keywords": [
+              "faucet",
+              "mixer",
+              "tap"
+            ],
+            "budget_max": 400,
+            "exclude_keywords": [
+              "kitchen"
+            ]
+          },
+          {
+            "item": "Walk-in shower set",
+            "keywords": [
+              "shower"
+            ],
+            "budget_max": 1200
+          },
+          {
+            "item": "Towel rail & accessories",
+            "keywords": [
+              "towel rail",
+              "towel warmer",
+              "robe hook"
+            ],
+            "budget_max": 400
+          }
+        ],
+        "Appliances & Equipment": [
+          {
+            "item": "Heated towel rail / exhaust fan",
+            "keywords": [
+              "heated towel",
+              "towel warmer",
+              "exhaust fan"
+            ],
+            "budget_max": 600
+          }
+        ],
+        "Finishes & Materials": [
+          {
+            "item": "Floor tile / stone",
+            "keywords": [
+              "floor tile",
+              "tile",
+              "marble",
+              "stone"
+            ],
+            "exclude_keywords": [
+              "backsplash",
+              "wall tile"
+            ]
+          },
+          {
+            "item": "Wall tile",
+            "keywords": [
+              "wall tile",
+              "tile"
+            ],
+            "exclude_keywords": [
+              "floor tile"
+            ]
+          }
+        ],
+        "Lighting & Electrical": [
+          {
+            "item": "Vanity wall lights",
+            "keywords": [
+              "vanity light",
+              "wall light",
+              "sconce"
+            ],
+            "budget_max": 300,
+            "requirements": "IP44 rated"
+          },
+          {
+            "item": "Ceiling / pendant light",
+            "keywords": [
+              "ceiling light",
+              "pendant",
+              "downlight"
+            ],
+            "budget_max": 400,
+            "requirements": "IP rated for bathrooms"
+          },
+          {
+            "item": "Switches & sockets",
+            "query": "light switch",
+            "keywords": [
+              "switch",
+              "socket",
+              "outlet"
+            ],
+            "budget_max": 60,
+            "requirements": "matte finish matching the room's hardware"
+          }
+        ],
+        "Decor & Soft Furnishings": [
+          {
+            "item": "Mirrors",
+            "keywords": [
+              "mirror"
+            ],
+            "budget_max": 600
+          },
+          {
+            "item": "Towels",
+            "keywords": [
+              "towel"
+            ],
+            "exclude_keywords": [
+              "towel rail",
+              "towel warmer"
+            ],
+            "budget_max": 150
+          },
+          {
+            "item": "Bath mat",
+            "keywords": [
+              "bath mat"
+            ],
+            "budget_max": 100
+          },
+          {
+            "item": "Plants",
+            "keywords": [
+              "plant",
+              "planter"
+            ],
+            "budget_max": 100
+          },
+          {
+            "item": "Bath accessories",
+            "keywords": [
+              "soap dispenser",
+              "tray",
+              "basket",
+              "tumbler"
+            ],
+            "budget_max": 150
+          }
+        ]
+      }
+    },
+    {
+      "name": "Entrance / Foyer",
+      "enabled": true,
+      "exclude_keywords": [
+        "kids",
+        "children",
+        "baby",
+        "nursery"
+      ],
+      "mood_board_images": [],
+      "categories": {
+        "Furniture": [
+          {
+            "item": "Console table",
+            "keywords": [
+              "console table",
+              "console"
+            ],
+            "budget_max": 900
+          },
+          {
+            "item": "Bench / shoe storage",
+            "keywords": [
+              "bench",
+              "shoe cabinet",
+              "shoe storage",
+              "shoe rack"
+            ],
+            "budget_max": 600
+          }
+        ],
+        "Fixtures & Fittings": [
+          {
+            "item": "Coat hooks / rack",
+            "keywords": [
+              "coat hook",
+              "coat rack",
+              "hook"
+            ],
+            "budget_max": 150
+          },
+          {
+            "item": "Door hardware",
+            "keywords": [
+              "door handle",
+              "lever",
+              "door knob"
+            ],
+            "budget_max": 150
+          }
+        ],
+        "Appliances & Equipment": [
+          {
+            "item": "Smart doorbell / lock",
+            "keywords": [
+              "doorbell",
+              "smart lock"
+            ],
+            "budget_max": 400
+          }
+        ],
+        "Finishes & Materials": [
+          {
+            "item": "Floor tile",
+            "keywords": [
+              "floor tile",
+              "tile"
+            ],
+            "requirements": "hard-wearing, slip-resistant",
+            "exclude_keywords": [
+              "backsplash",
+              "wall tile"
+            ]
+          },
+          {
+            "item": "Wall paint / panelling",
+            "keywords": [
+              "paint",
+              "panel"
+            ]
+          }
+        ],
+        "Lighting & Electrical": [
+          {
+            "item": "Pendant / ceiling light",
+            "keywords": [
+              "pendant",
+              "chandelier",
+              "ceiling light"
+            ],
+            "budget_max": 700
+          },
+          {
+            "item": "Wall lights",
+            "keywords": [
+              "wall light",
+              "sconce"
+            ],
+            "budget_max": 300
+          },
+          {
+            "item": "Switches & sockets",
+            "query": "light switch",
+            "keywords": [
+              "switch",
+              "socket",
+              "outlet"
+            ],
+            "budget_max": 60,
+            "requirements": "matte finish matching the room's hardware"
+          }
+        ],
+        "Decor & Soft Furnishings": [
+          {
+            "item": "Mirror",
+            "keywords": [
+              "mirror"
+            ],
+            "budget_max": 500
+          },
+          {
+            "item": "Runner / doormat",
+            "keywords": [
+              "runner",
+              "doormat",
+              "rug"
+            ],
+            "budget_max": 300
+          },
+          {
+            "item": "Vase & decor",
+            "keywords": [
+              "vase",
+              "bowl",
+              "tray"
+            ],
+            "budget_max": 150
+          },
+          {
+            "item": "Wall art",
+            "keywords": [
+              "art",
+              "print"
+            ],
+            "budget_max": 500
+          }
+        ]
+      }
+    },
+    {
+      "name": "Family Room",
+      "enabled": true,
+      "exclude_keywords": [
+        "kids",
+        "children",
+        "baby",
+        "nursery"
+      ],
+      "mood_board_images": [],
+      "categories": {
+        "Furniture": [
+          {
+            "item": "Sectional sofa",
+            "keywords": [
+              "sectional",
+              "sofa",
+              "couch"
+            ],
+            "budget_max": 3500,
+            "requirements": "L-shape, performance fabric (kid/pet friendly)"
+          },
+          {
+            "item": "Ottoman / coffee table",
+            "keywords": [
+              "ottoman",
+              "coffee table",
+              "pouf"
+            ],
+            "budget_max": 800
+          },
+          {
+            "item": "Media unit",
+            "keywords": [
+              "media unit",
+              "tv unit",
+              "tv stand",
+              "media console"
+            ],
+            "budget_max": 1500
+          },
+          {
+            "item": "Game / side tables",
+            "keywords": [
+              "side table",
+              "game table"
+            ],
+            "budget_max": 400
+          }
+        ],
+        "Fixtures & Fittings": [
+          {
+            "item": "Built-in storage",
+            "keywords": [
+              "storage",
+              "shelving",
+              "bookcase",
+              "cabinet"
+            ],
+            "budget_max": 1500
+          }
+        ],
+        "Appliances & Equipment": [
+          {
+            "item": "Television",
+            "keywords": [
+              "tv",
+              "television"
+            ],
+            "exclude_keywords": [
+              "tv stand",
+              "tv unit"
+            ],
+            "budget_max": 2500,
+            "requirements": "65-75 inch"
+          },
+          {
+            "item": "Sound bar / speakers",
+            "keywords": [
+              "soundbar",
+              "sound bar",
+              "speaker"
+            ],
+            "budget_max": 1000
+          }
+        ],
+        "Finishes & Materials": [
+          {
+            "item": "Flooring",
+            "keywords": [
+              "flooring",
+              "plank",
+              "carpet"
+            ]
+          },
+          {
+            "item": "Wall paint",
+            "keywords": [
+              "paint"
+            ]
+          }
+        ],
+        "Lighting & Electrical": [
+          {
+            "item": "Ceiling light",
+            "keywords": [
+              "ceiling light",
+              "pendant",
+              "flush mount"
+            ],
+            "budget_max": 500
+          },
+          {
+            "item": "Floor lamp",
+            "keywords": [
+              "floor lamp"
+            ],
+            "budget_max": 400
+          },
+          {
+            "item": "Table lamps",
+            "keywords": [
+              "table lamp"
+            ],
+            "budget_max": 250
+          },
+          {
+            "item": "Switches & sockets",
+            "query": "light switch",
+            "keywords": [
+              "switch",
+              "socket",
+              "outlet"
+            ],
+            "budget_max": 60,
+            "requirements": "matte finish matching the room's hardware"
+          }
+        ],
+        "Decor & Soft Furnishings": [
+          {
+            "item": "Rug",
+            "keywords": [
+              "rug"
+            ],
+            "budget_max": 1000,
+            "requirements": "washable or wool, 250 x 350 cm"
+          },
+          {
+            "item": "Curtains",
+            "keywords": [
+              "curtain",
+              "drape"
+            ],
+            "budget_max": 400
+          },
+          {
+            "item": "Cushions & throws",
+            "keywords": [
+              "cushion",
+              "throw",
+              "pillow"
+            ],
+            "budget_max": 150
+          },
+          {
+            "item": "Baskets & storage",
+            "keywords": [
+              "basket",
+              "storage box"
+            ],
+            "budget_max": 100
+          },
+          {
+            "item": "Plants",
+            "keywords": [
+              "plant",
+              "planter"
+            ],
+            "budget_max": 150
+          }
+        ]
+      }
+    }
+  ]
+}
