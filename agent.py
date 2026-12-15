@@ -1039,7 +1039,11 @@ def has_claude_credentials() -> bool:
         return False
     if os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN"):
         return True
-    return (Path.home() / ".config" / "anthropic").exists()  # `ant auth login` profile
+    # `ant auth login` profile (macOS/Linux, then Windows)
+    places = [Path(os.environ.get("ANTHROPIC_CONFIG_DIR", Path.home() / ".config" / "anthropic"))]
+    if os.environ.get("APPDATA"):
+        places.append(Path(os.environ["APPDATA"]) / "Anthropic")
+    return any(p.exists() for p in places)
 
 
 # ----------------------------------------------------------------------------

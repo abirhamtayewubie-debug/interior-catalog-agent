@@ -28,6 +28,8 @@ How the agent works:
 
 ## Setup
 
+Needs Python 3.10 or newer.
+
 ```bash
 pip install -r requirements.txt
 ant auth login        # or: export ANTHROPIC_API_KEY=...
