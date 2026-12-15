@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Home - Warm Japandi</title>
+<style>
+  body { font-family: Georgia, 'Times New Roman', serif; margin: 0; background: #f7f4ef; color: #2b2724; }
+  header { padding: 48px 6vw 24px; }
+  header h1 { font-weight: normal; font-size: 2.2rem; margin: 0 0 8px; }
+  header p, .footnote, .roomstyle { margin: 4px 0; color: #6b625a; font-family: system-ui, sans-serif; font-size: .9rem; }
+  nav { position: sticky; top: 0; z-index: 2; background: #2b2724; padding: 10px 6vw; display: flex; flex-wrap: wrap; gap: 4px 18px;
+         font-family: system-ui, sans-serif; font-size: .85rem; }
+  nav a { color: #f7f4ef; text-decoration: none; }
+  nav a:hover { text-decoration: underline; }
+  .overview { padding: 8px 6vw 24px; overflow-x: auto; }
+  .summary { border-collapse: collapse; font-family: system-ui, sans-serif; font-size: .82rem; background: #fff; min-width: 900px; }
+  .summary th, .summary td { border: 1px solid #e6dfd4; padding: 8px 10px; text-align: center; }
+  .summary tbody th { text-align: left; font-weight: 600; }
+  .summary a { color: inherit; }
+  .summary small { color: #6b625a; }
+  .summary td.ok { background: #eef3ec; } .summary td.part { background: #fbf4e3; }
+  .summary td.none { background: #f8ebe8; } .summary td.na { color: #b8ad9f; }
+  .summary .total { font-weight: 600; }
+  .room { padding: 32px 6vw 8px; border-top: 1px solid #ddd5c8; scroll-margin-top: 48px; }
+  .room h2 { font-weight: normal; font-size: 1.9rem; margin: 0 0 4px; }
+  .cat h3 { font-family: system-ui, sans-serif; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase;
+            color: #8a7f73; margin: 28px 0 4px; border-bottom: 1px solid #ddd5c8; padding-bottom: 6px; }
+  .item h4 { font-weight: normal; font-size: 1.2rem; margin: 14px 0 10px; }
+  .req { font-family: system-ui, sans-serif; font-size: .8rem; color: #8a7f73; margin-left: 8px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+  .card { background: #fff; border: 1px solid #e6dfd4; display: flex; flex-direction: column; }
+  .card img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #eee8de; display: block; }
+  .body { padding: 12px 14px 16px; font-family: system-ui, sans-serif; font-size: .86rem; }
+  .body h5 { font-family: Georgia, serif; font-weight: normal; font-size: 1rem; margin: 2px 0 6px; }
+  .body h5 a { color: inherit; text-decoration: none; }
+  .supplier { text-transform: uppercase; letter-spacing: .08em; font-size: .68rem; color: #8a7f73; margin: 0; }
+  .price { margin: 0 0 4px; font-weight: 600; }
+  .score { margin: 0 0 6px; color: #5d7a5a; }
+  .reason { margin: 0 0 10px; color: #4a443e; line-height: 1.4; }
+  .link { color: #2b2724; }
+  .empty { color: #8a7f73; font-family: system-ui, sans-serif; font-size: .88rem; margin: 0 0 8px; }
+  @media print { nav { display: none; } .room { break-before: page; } }
+</style></head>
+<body>
+<div style="background:#5d7a5a;color:#fff;font-family:system-ui,sans-serif;font-size:.85rem;padding:8px 6vw">MOCKUP - sample products from two test suppliers; illustrations stand in for real product photos.</div>
+<header>
+  <h1>Family Home - Warm Japandi</h1>
+  <p>Style: japandi, minimal, scandinavian, natural, organic, low-profile</p>
+  <p>Palette: oak, walnut, beige, cream, sand, ivory, black, natural &middot; Materials: oak, walnut, linen, boucle, rattan, wool, jute, ceramic, paper, stone, travertine</p>
+  <p>Generated 2026-12-15 08:24 - prices and stock should be confirmed with suppliers.</p>
+</header>
+<nav><a href="#overview">Overview</a><a href="#living-room">Living Room</a><a href="#dining-room">Dining Room</a><a href="#master-bedroom">Master Bedroom</a><a href="#children-s-bedroom">Children&#x27;s Bedroom</a><a href="#guest-bedroom">Guest Bedroom</a><a href="#kitchen">Kitchen</a><a href="#bathroom">Bathroom</a><a href="#master-bathroom">Master Bathroom</a><a href="#entrance-foyer">Entrance / Foyer</a><a href="#family-room">Family Room</a></nav>
+<div class="overview" id="overview"><h2 style="font-weight:normal">Overview</h2><table class="summary"><thead><tr><th>Room</th><th>Furniture</th><th>Fixtures &amp; Fittings</th><th>Appliances &amp; Equipment</th><th>Finishes &amp; Materials</th><th>Lighting &amp; Electrical</th><th>Decor &amp; Soft Furnishings</th><th>Est. total*</th></tr></thead><tbody><tr><th><a href="#living-room">Living Room</a></th><td class="part">3/4<br><small>3,510</small></td><td class="none">0/1<br><small>0</small></td><td class="none">0/1<br><small>0</small></td><td class="none">0/2<br><small>0</small></td><td class="part">2/4<br><small>510</small></td><td class="part">1/5<br><small>520</small></td><td class="total">4,540</td></tr><tr><th><a href="#dining-room">Dining Room</a></th><td class="none">0/3<br><small>0</small></td><td class="none">0/1<br><small>0</small></td><td class="na">-</td><td class="none">0/2<br><small>0</small></td><td class="part">1/3<br><small>220</small></td><td class="part">2/4<br><small>760</small></td><td class="total">980</td></tr><tr><th><a href="#master-bedroom">Master Bedroom</a></th><td class="part">1/4<br><small>460</small></td><td class="none">0/1<br><small>0</small></td><td class="none">0/1<br><small>0</small></td><td class="none">0/2<br><small>0</small></td><td class="part">1/3<br><small>220</small></td><td class="part">1/5<br><small>520</small></td><td class="total">1,200</td></tr><tr><th><a href="#children-s-bedroom">Children&#x27;s Bedroom</a></th><td class="part">1/3<br><small>890</small></td><td class="none">0/1<br><small>0</small></td><td class="na">-</td><td class="none">0/2<br><small>0</small></td><td class="part">1/3<br><small>220</small></td><td class="part">1/4<br><small>210</small></td><td class="total">1,320</td></tr><tr><th><a href="#guest-bedroom">Guest Bedroom</a></th><td class="none">0/3<br><small>0</small></td><td class="none">0/1<br><small>0</small></td><td class="na">-</td><td class="none">0/2<br><small>0</small></td><td class="part">1/3<br><small>220</small></td><td class="part">2/4<br><small>760</small></td><td class="total">980</td></tr><tr><th><a href="#kitchen">Kitchen</a></th><td class="part">1/2<br><small>260</small></td><td class="part">1/4<br><small>340</small></td><td class="part">2/6<br><small>3,340</small></td><td class="part">1/3<br><small>89</small></td><td class="part">1/4<br><small>220</small></td><td class="none">0/3<br><small>0</small></td><td class="total">4,249</td></tr><tr><th><a href="#bathroom">Bathroom</a></th><td class="ok">1/1<br><small>1,100</small></td><td class="part">1/5<br><small>420</small></td><td class="none">0/1<br><small>0</small></td><td class="part">1/2<br><small>89</small></td><td class="none">0/3<br><small>0</small></td><td class="part">2/4<br><small>285</small></td><td class="total">1,894</td></tr><tr><th><a href="#master-bathroom">Master Bathroom</a></th><td class="ok">1/1<br><small>1,100</small></td><td class="part">1/7<br><small>420</small></td><td class="none">0/1<br><small>0</small></td><td class="part">1/2<br><small>89</small></td><td class="part">1/3<br><small>220</small></td><td class="part">2/5<br><small>285</small></td><td class="total">2,114</td></tr><tr><th><a href="#entrance-foyer">Entrance / Foyer</a></th><td class="part">1/2<br><small>780</small></td><td class="none">0/2<br><small>0</small></td><td class="none">0/1<br><small>0</small></td><td class="none">0/2<br><small>0</small></td><td class="part">1/3<br><small>220</small></td><td class="part">1/4<br><small>240</small></td><td class="total">1,240</td></tr><tr><th><a href="#family-room">Family Room</a></th><td class="part">2/4<br><small>2,530</small></td><td class="none">0/1<br><small>0</small></td><td class="none">0/2<br><small>0</small></td><td class="none">0/2<br><small>0</small></td><td class="part">2/4<br><small>510</small></td><td class="part">1/5<br><small>520</small></td><td class="total">3,560</td></tr></tbody><tfoot><tr><th colspan="7">Project estimate*</th><td class="total">22,077</td></tr></tfoot></table><p class="footnote">Cells show items sourced / items requested, and the price of the first-choice option. *Sum of first choices; excludes items not yet found, delivery and installation.</p></div>
+<section class="room" id="living-room"><h2>Living Room</h2><div class="cat"><h3>Furniture</h3><div class="item"><h4>Sofa <span class="req">3-seater, max 230 cm wide, light neutral fabric</span></h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/arc-linen-sofa" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cmVjdCB4PSI3MCIgeT0iMTcwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjcwIiByeD0iMjIiIGZpbGw9IiNkZWQzYmUiLz48cmVjdCB4PSI1NSIgeT0iMjE1IiB3aWR0aD0iMjkwIiBoZWlnaHQ9IjYwIiByeD0iMjAiIGZpbGw9IiM5Zjk3ODgiLz48cmVjdCB4PSI5MCIgeT0iMjI1IiB3aWR0aD0iMTA1IiBoZWlnaHQ9IjMwIiByeD0iMTAiIGZpbGw9IiNmOGVjZDQiLz48cmVjdCB4PSIyMDUiIHk9IjIyNSIgd2lkdGg9IjEwNSIgaGVpZ2h0PSIzMCIgcng9IjEwIiBmaWxsPSIjZjhlY2Q0Ii8+PHJlY3QgeD0iODAiIHk9IjI3NSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjIyIiBmaWxsPSIjYjk4YjVhIi8+PHJlY3QgeD0iMzEwIiB5PSIyNzUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIyMiIgZmlsbD0iI2I5OGI1YSIvPjwvc3ZnPg==" alt="Arc 3-Seater Sofa in Natural Linen" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/arc-linen-sofa" target="_blank" rel="noopener">Arc 3-Seater Sofa in Natural Linen</a></h5>
+            <p class="price">1,890.00 USD</p>
+            <p class="score">9.3/10 fit</p>
+            <p class="reason">Low, washed-linen silhouette on an oak base is textbook Japandi, and at 220 cm it fits the wall with room to spare.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/arc-linen-sofa" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article>
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/hana-boucle-sofa" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cmVjdCB4PSI3MCIgeT0iMTcwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjcwIiByeD0iMjIiIGZpbGw9IiNlY2U2ZGEiLz48cmVjdCB4PSI1NSIgeT0iMjE1IiB3aWR0aD0iMjkwIiBoZWlnaHQ9IjYwIiByeD0iMjAiIGZpbGw9IiNhOWE1OWMiLz48cmVjdCB4PSI5MCIgeT0iMjI1IiB3aWR0aD0iMTA1IiBoZWlnaHQ9IjMwIiByeD0iMTAiIGZpbGw9IiNmZmZmZjQiLz48cmVjdCB4PSIyMDUiIHk9IjIyNSIgd2lkdGg9IjEwNSIgaGVpZ2h0PSIzMCIgcng9IjEwIiBmaWxsPSIjZmZmZmY0Ii8+PHJlY3QgeD0iODAiIHk9IjI3NSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjIyIiBmaWxsPSIjMmUyYTI3Ii8+PHJlY3QgeD0iMzEwIiB5PSIyNzUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzJlMmEyNyIvPjwvc3ZnPg==" alt="Hana Boucle Sofa" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/hana-boucle-sofa" target="_blank" rel="noopener">Hana Boucle Sofa</a></h5>
+            <p class="price">2,290.00 USD</p>
+            <p class="score">8.4/10 fit</p>
+            <p class="reason">Rounded ivory boucle adds softness and texture; the black legs echo the accent palette, though boucle shows wear sooner than linen.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/hana-boucle-sofa" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Coffee table <span class="req">solid wood, round or soft-edged</span></h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/kumo-round-coffee-table" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjE1IiByeD0iMTIwIiByeT0iMjgiIGZpbGw9IiNkYmIzN2QiLz48cmVjdCB4PSI4MCIgeT0iMjE1IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjE2IiBmaWxsPSIjOGQ3MzUwIi8+PHJlY3QgeD0iMTEwIiB5PSIyMzEiIHdpZHRoPSIxNCIgaGVpZ2h0PSI2OSIgZmlsbD0iIzhkNzM1MCIvPjxyZWN0IHg9IjI3NiIgeT0iMjMxIiB3aWR0aD0iMTQiIGhlaWdodD0iNjkiIGZpbGw9IiM4ZDczNTAiLz48L3N2Zz4=" alt="Kumo Round Coffee Table, Solid Oak" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/kumo-round-coffee-table" target="_blank" rel="noopener">Kumo Round Coffee Table, Solid Oak</a></h5>
+            <p class="price">640.00 USD</p>
+            <p class="score">9.1/10 fit</p>
+            <p class="reason">Solid oak, soft round edges and a matte oil finish match the floor tone exactly - an easy anchor piece.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/kumo-round-coffee-table" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article>
+        <article class="card">
+          <a href="http://127.0.0.1:8765/nordhem/product/stilla-walnut-coffee-table" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjE1IiByeD0iMTIwIiByeT0iMjgiIGZpbGw9IiM3YjU5M2QiLz48cmVjdCB4PSI4MCIgeT0iMjE1IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjE2IiBmaWxsPSIjNGYzOTI3Ii8+PHJlY3QgeD0iMTEwIiB5PSIyMzEiIHdpZHRoPSIxNCIgaGVpZ2h0PSI2OSIgZmlsbD0iIzRmMzkyNyIvPjxyZWN0IHg9IjI3NiIgeT0iMjMxIiB3aWR0aD0iMTQiIGhlaWdodD0iNjkiIGZpbGw9IiM0ZjM5MjciLz48L3N2Zz4=" alt="Stilla Walnut Coffee Table" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Nordhem Living</p>
+            <h5><a href="http://127.0.0.1:8765/nordhem/product/stilla-walnut-coffee-table" target="_blank" rel="noopener">Stilla Walnut Coffee Table</a></h5>
+            <p class="price">720.00 USD</p>
+            <p class="score">7.6/10 fit</p>
+            <p class="reason">Walnut gives a richer contrast to the light floor; works well if you want a deeper accent in the room.</p>
+            <a class="link" href="http://127.0.0.1:8765/nordhem/product/stilla-walnut-coffee-table" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Lounge chair </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/nordhem/product/fjord-lounge-chair" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNMTIwIDExMCBRMjAwIDg1IDI4MCAxMTAgTDI3MCAyMjAgTDEzMCAyMjAgWiIgZmlsbD0iI2NkYmVhNSIvPjxyZWN0IHg9IjExMCIgeT0iMjAwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjUwIiByeD0iMTgiIGZpbGw9IiM5Mzg4NzYiLz48cGF0aCBkPSJNMTI1IDI1MCBMMTE1IDMwMCBNMjc1IDI1MCBMMjg1IDMwMCIgc3Ryb2tlPSIjYjk4YjVhIiBzdHJva2Utd2lkdGg9IjkiLz48L3N2Zz4=" alt="Fjord Lounge Chair - Oak &amp; Wool" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Nordhem Living</p>
+            <h5><a href="http://127.0.0.1:8765/nordhem/product/fjord-lounge-chair" target="_blank" rel="noopener">Fjord Lounge Chair - Oak &amp; Wool</a></h5>
+            <p class="price">980.00 USD</p>
+            <p class="score">8.8/10 fit</p>
+            <p class="reason">Oak frame with cream wool upholstery is calm and tactile, and pairs naturally with the linen sofa.</p>
+            <a class="link" href="http://127.0.0.1:8765/nordhem/product/fjord-lounge-chair" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article>
+        <article class="card">
+          <a href="http://127.0.0.1:8765/nordhem/product/rattan-accent-chair" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNMTIwIDExMCBRMjAwIDg1IDI4MCAxMTAgTDI3MCAyMjAgTDEzMCAyMjAgWiIgZmlsbD0iI2M4YWE3OCIvPjxyZWN0IHg9IjExMCIgeT0iMjAwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjUwIiByeD0iMTgiIGZpbGw9IiM5MDdhNTYiLz48cGF0aCBkPSJNMTI1IDI1MCBMMTE1IDMwMCBNMjc1IDI1MCBMMjg1IDMwMCIgc3Ryb2tlPSIjYjk4YjVhIiBzdHJva2Utd2lkdGg9IjkiLz48L3N2Zz4=" alt="Rattan Accent Chair" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Nordhem Living</p>
+            <h5><a href="http://127.0.0.1:8765/nordhem/product/rattan-accent-chair" target="_blank" rel="noopener">Rattan Accent Chair</a></h5>
+            <p class="price">460.00 USD</p>
+            <p class="score">7.9/10 fit</p>
+            <p class="reason">Woven rattan adds organic texture at a friendly price; slightly more casual than the rest of the scheme.</p>
+            <a class="link" href="http://127.0.0.1:8765/nordhem/product/rattan-accent-chair" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>TV / media unit </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Fixtures &amp; Fittings</h3><div class="item"><h4>Built-in shelving </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Appliances &amp; Equipment</h3><div class="item"><h4>Television <span class="req">55-65 inch, slim bezel</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Finishes &amp; Materials</h3><div class="item"><h4>Flooring <span class="req">light oak look, matte</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Wall paint <span class="req">warm white / greige, matte</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Lighting &amp; Electrical</h3><div class="item"><h4>Ceiling light </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48bGluZSB4MT0iMjAwIiB5MT0iMjAiIHgyPSIyMDAiIHkyPSIxMjAiIHN0cm9rZT0iIzJlMmEyNyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTExMCAyMjAgUTExMCAxMjAgMjAwIDEyMCBRMjkwIDEyMCAyOTAgMjIwIFoiIGZpbGw9IiNjZGFhNzgiLz48cGF0aCBkPSJNMTMwIDIxMCBRMTM1IDE0MCAyMDAgMTM1IE0yNzAgMjEwIFEyNjUgMTQwIDIwMCAxMzUgTTIwMCAxMzUgVjIxNSIgc3Ryb2tlPSIjOTM3YTU2IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjIyIiByeD0iNDAiIHJ5PSI4IiBmaWxsPSIjZmZmM2Q2Ii8+PC9zdmc+" alt="Kago Rattan Pendant Light" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">Kago Rattan Pendant Light</a></h5>
+            <p class="price">220.00 USD</p>
+            <p class="score">8.6/10 fit</p>
+            <p class="reason">Hand-woven rattan casts warm patterned light and brings natural texture overhead.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Floor lamp </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/toki-paper-floor-lamp" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNMTUwIDcwIEgyNTAgTDI3MCAxNTAgSDEzMCBaIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMTk2IiB5PSIxNTAiIHdpZHRoPSI4IiBoZWlnaHQ9IjE0MCIgZmlsbD0iI2I5OGI1YSIvPjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyOTUiIHJ4PSI0NSIgcnk9IjkiIGZpbGw9IiNiOThiNWEiLz48L3N2Zz4=" alt="Toki Paper Floor Lamp" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/toki-paper-floor-lamp" target="_blank" rel="noopener">Toki Paper Floor Lamp</a></h5>
+            <p class="price">290.00 USD</p>
+            <p class="score">9.4/10 fit</p>
+            <p class="reason">Rice paper and walnut give the soft, diffused glow this style is known for - a signature piece.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/toki-paper-floor-lamp" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article>
+        <article class="card">
+          <a href="http://127.0.0.1:8765/nordhem/product/lunda-floor-lamp" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNMTUwIDcwIEgyNTAgTDI3MCAxNTAgSDEzMCBaIiBmaWxsPSIjZTllMWQzIi8+PHJlY3QgeD0iMTk2IiB5PSIxNTAiIHdpZHRoPSI4IiBoZWlnaHQ9IjE0MCIgZmlsbD0iIzJlMmEyNyIvPjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyOTUiIHJ4PSI0NSIgcnk9IjkiIGZpbGw9IiMyZTJhMjciLz48L3N2Zz4=" alt="Lunda Floor Lamp" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Nordhem Living</p>
+            <h5><a href="http://127.0.0.1:8765/nordhem/product/lunda-floor-lamp" target="_blank" rel="noopener">Lunda Floor Lamp</a></h5>
+            <p class="price">260.00 USD</p>
+            <p class="score">7.2/10 fit</p>
+            <p class="reason">Clean matte black line and linen shade; a good quieter option, less sculptural than the paper lamp.</p>
+            <a class="link" href="http://127.0.0.1:8765/nordhem/product/lunda-floor-lamp" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Wall light </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Switches &amp; sockets <span class="req">matte finish matching the room&#x27;s hardware</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Decor &amp; Soft Furnishings</h3><div class="item"><h4>Rug <span class="req">approx 200 x 300 cm, low pile</span></h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/sen-jute-rug" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNNjAgMjUwIEwxMjAgMTMwIEwzNDAgMTMwIEwyODAgMjUwIFoiIGZpbGw9IiNiZWE1N2QiLz48cGF0aCBkPSJNODUgMjM4IEwxMzIgMTQyIEwzMjIgMTQyIEwyNzUgMjM4IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg4NzY1YSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48L3N2Zz4=" alt="Sen Hand-Woven Jute Rug 200x300" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/sen-jute-rug" target="_blank" rel="noopener">Sen Hand-Woven Jute Rug 200x300</a></h5>
+            <p class="price">520.00 USD</p>
+            <p class="score">8.7/10 fit</p>
+            <p class="reason">Natural jute in the right 200 x 300 cm size grounds the seating area with organic texture.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/sen-jute-rug" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article>
+        <article class="card">
+          <a href="http://127.0.0.1:8765/nordhem/product/valle-wool-rug" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNNjAgMjUwIEwxMjAgMTMwIEwzNDAgMTMwIEwyODAgMjUwIFoiIGZpbGw9IiNlMWQ3YzgiLz48cGF0aCBkPSJNODUgMjM4IEwxMzIgMTQyIEwzMjIgMTQyIEwyNzUgMjM4IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2EyOWE5MCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48L3N2Zz4=" alt="Valle Wool Rug 200x300" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Nordhem Living</p>
+            <h5><a href="http://127.0.0.1:8765/nordhem/product/valle-wool-rug" target="_blank" rel="noopener">Valle Wool Rug 200x300</a></h5>
+            <p class="price">840.00 USD</p>
+            <p class="score">8.2/10 fit</p>
+            <p class="reason">Soft ivory wool adds warmth underfoot; lighter colour needs more care in a high-traffic space.</p>
+            <a class="link" href="http://127.0.0.1:8765/nordhem/product/valle-wool-rug" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Curtains <span class="req">linen, floor length</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Cushions </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Wall art </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Plant &amp; planter </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div></section><section class="room" id="dining-room"><h2>Dining Room</h2><div class="cat"><h3>Furniture</h3><div class="item"><h4>Dining table <span class="req">seats 6, solid wood</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Dining chairs <span class="req">price per chair</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Sideboard </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Fixtures &amp; Fittings</h3><div class="item"><h4>Display cabinet / built-in </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Finishes &amp; Materials</h3><div class="item"><h4>Flooring </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Wall paint </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Lighting &amp; Electrical</h3><div class="item"><h4>Pendant over table <span class="req">linear or large single pendant</span></h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48bGluZSB4MT0iMjAwIiB5MT0iMjAiIHgyPSIyMDAiIHkyPSIxMjAiIHN0cm9rZT0iIzJlMmEyNyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTExMCAyMjAgUTExMCAxMjAgMjAwIDEyMCBRMjkwIDEyMCAyOTAgMjIwIFoiIGZpbGw9IiNjZGFhNzgiLz48cGF0aCBkPSJNMTMwIDIxMCBRMTM1IDE0MCAyMDAgMTM1IE0yNzAgMjEwIFEyNjUgMTQwIDIwMCAxMzUgTTIwMCAxMzUgVjIxNSIgc3Ryb2tlPSIjOTM3YTU2IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjIyIiByeD0iNDAiIHJ5PSI4IiBmaWxsPSIjZmZmM2Q2Ii8+PC9zdmc+" alt="Kago Rattan Pendant Light" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">Kago Rattan Pendant Light</a></h5>
+            <p class="price">220.00 USD</p>
+            <p class="score">8.6/10 fit</p>
+            <p class="reason">Hand-woven rattan casts warm patterned light and brings natural texture overhead.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Wall light </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Switches &amp; sockets <span class="req">matte finish matching the room&#x27;s hardware</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Decor &amp; Soft Furnishings</h3><div class="item"><h4>Rug <span class="req">extends 60 cm beyond the table</span></h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/sen-jute-rug" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNNjAgMjUwIEwxMjAgMTMwIEwzNDAgMTMwIEwyODAgMjUwIFoiIGZpbGw9IiNiZWE1N2QiLz48cGF0aCBkPSJNODUgMjM4IEwxMzIgMTQyIEwzMjIgMTQyIEwyNzUgMjM4IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg4NzY1YSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48L3N2Zz4=" alt="Sen Hand-Woven Jute Rug 200x300" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/sen-jute-rug" target="_blank" rel="noopener">Sen Hand-Woven Jute Rug 200x300</a></h5>
+            <p class="price">520.00 USD</p>
+            <p class="score">8.7/10 fit</p>
+            <p class="reason">Natural jute in the right 200 x 300 cm size grounds the seating area with organic texture.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/sen-jute-rug" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article>
+        <article class="card">
+          <a href="http://127.0.0.1:8765/nordhem/product/valle-wool-rug" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNNjAgMjUwIEwxMjAgMTMwIEwzNDAgMTMwIEwyODAgMjUwIFoiIGZpbGw9IiNlMWQ3YzgiLz48cGF0aCBkPSJNODUgMjM4IEwxMzIgMTQyIEwzMjIgMTQyIEwyNzUgMjM4IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2EyOWE5MCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48L3N2Zz4=" alt="Valle Wool Rug 200x300" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Nordhem Living</p>
+            <h5><a href="http://127.0.0.1:8765/nordhem/product/valle-wool-rug" target="_blank" rel="noopener">Valle Wool Rug 200x300</a></h5>
+            <p class="price">840.00 USD</p>
+            <p class="score">8.2/10 fit</p>
+            <p class="reason">Soft ivory wool adds warmth underfoot; lighter colour needs more care in a high-traffic space.</p>
+            <a class="link" href="http://127.0.0.1:8765/nordhem/product/valle-wool-rug" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Curtains </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Tableware &amp; centrepiece </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Wall art </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/round-oak-mirror" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxOTAiIHI9IjEyMCIgZmlsbD0iI2M4YTU3MyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjE5MCIgcj0iMTA4IiBmaWxsPSIjZTNlOGVhIi8+PHBhdGggZD0iTTE0MCAxNDAgTDE3MCAxMTAgTTE1MCAxNjUgTDE5NSAxMjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2Ii8+PC9zdmc+" alt="Round Oak Frame Mirror 70 cm" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/round-oak-mirror" target="_blank" rel="noopener">Round Oak Frame Mirror 70 cm</a></h5>
+            <p class="price">240.00 USD</p>
+            <p class="score">8.5/10 fit</p>
+            <p class="reason">A slim oak frame softens the wall and repeats the timber used throughout the home.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/round-oak-mirror" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div></div></section><section class="room" id="master-bedroom"><h2>Master Bedroom</h2><div class="cat"><h3>Furniture</h3><div class="item"><h4>Bed frame <span class="req">king size, upholstered or solid wood</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Bedside tables </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Dresser </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Bench / armchair </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/nordhem/product/rattan-accent-chair" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNMTIwIDExMCBRMjAwIDg1IDI4MCAxMTAgTDI3MCAyMjAgTDEzMCAyMjAgWiIgZmlsbD0iI2M4YWE3OCIvPjxyZWN0IHg9IjExMCIgeT0iMjAwIiB3aWR0aD0iMTgwIiBoZWlnaHQ9IjUwIiByeD0iMTgiIGZpbGw9IiM5MDdhNTYiLz48cGF0aCBkPSJNMTI1IDI1MCBMMTE1IDMwMCBNMjc1IDI1MCBMMjg1IDMwMCIgc3Ryb2tlPSIjYjk4YjVhIiBzdHJva2Utd2lkdGg9IjkiLz48L3N2Zz4=" alt="Rattan Accent Chair" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Nordhem Living</p>
+            <h5><a href="http://127.0.0.1:8765/nordhem/product/rattan-accent-chair" target="_blank" rel="noopener">Rattan Accent Chair</a></h5>
+            <p class="price">460.00 USD</p>
+            <p class="score">7.9/10 fit</p>
+            <p class="reason">Woven rattan adds organic texture at a friendly price; slightly more casual than the rest of the scheme.</p>
+            <a class="link" href="http://127.0.0.1:8765/nordhem/product/rattan-accent-chair" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div></div><div class="cat"><h3>Fixtures &amp; Fittings</h3><div class="item"><h4>Wardrobe / closet system </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Appliances &amp; Equipment</h3><div class="item"><h4>Television </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Finishes &amp; Materials</h3><div class="item"><h4>Flooring </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Wall paint / wallpaper </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Lighting &amp; Electrical</h3><div class="item"><h4>Ceiling light </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48bGluZSB4MT0iMjAwIiB5MT0iMjAiIHgyPSIyMDAiIHkyPSIxMjAiIHN0cm9rZT0iIzJlMmEyNyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTExMCAyMjAgUTExMCAxMjAgMjAwIDEyMCBRMjkwIDEyMCAyOTAgMjIwIFoiIGZpbGw9IiNjZGFhNzgiLz48cGF0aCBkPSJNMTMwIDIxMCBRMTM1IDE0MCAyMDAgMTM1IE0yNzAgMjEwIFEyNjUgMTQwIDIwMCAxMzUgTTIwMCAxMzUgVjIxNSIgc3Ryb2tlPSIjOTM3YTU2IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjIyIiByeD0iNDAiIHJ5PSI4IiBmaWxsPSIjZmZmM2Q2Ii8+PC9zdmc+" alt="Kago Rattan Pendant Light" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">Kago Rattan Pendant Light</a></h5>
+            <p class="price">220.00 USD</p>
+            <p class="score">8.6/10 fit</p>
+            <p class="reason">Hand-woven rattan casts warm patterned light and brings natural texture overhead.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Bedside lamps / wall lights </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Switches &amp; sockets <span class="req">matte finish matching the room&#x27;s hardware</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Decor &amp; Soft Furnishings</h3><div class="item"><h4>Bedding <span class="req">linen or cotton</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Rug </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/sen-jute-rug" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNNjAgMjUwIEwxMjAgMTMwIEwzNDAgMTMwIEwyODAgMjUwIFoiIGZpbGw9IiNiZWE1N2QiLz48cGF0aCBkPSJNODUgMjM4IEwxMzIgMTQyIEwzMjIgMTQyIEwyNzUgMjM4IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg4NzY1YSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48L3N2Zz4=" alt="Sen Hand-Woven Jute Rug 200x300" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/sen-jute-rug" target="_blank" rel="noopener">Sen Hand-Woven Jute Rug 200x300</a></h5>
+            <p class="price">520.00 USD</p>
+            <p class="score">8.7/10 fit</p>
+            <p class="reason">Natural jute in the right 200 x 300 cm size grounds the seating area with organic texture.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/sen-jute-rug" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article>
+        <article class="card">
+          <a href="http://127.0.0.1:8765/nordhem/product/valle-wool-rug" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNNjAgMjUwIEwxMjAgMTMwIEwzNDAgMTMwIEwyODAgMjUwIFoiIGZpbGw9IiNlMWQ3YzgiLz48cGF0aCBkPSJNODUgMjM4IEwxMzIgMTQyIEwzMjIgMTQyIEwyNzUgMjM4IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2EyOWE5MCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48L3N2Zz4=" alt="Valle Wool Rug 200x300" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Nordhem Living</p>
+            <h5><a href="http://127.0.0.1:8765/nordhem/product/valle-wool-rug" target="_blank" rel="noopener">Valle Wool Rug 200x300</a></h5>
+            <p class="price">840.00 USD</p>
+            <p class="score">8.2/10 fit</p>
+            <p class="reason">Soft ivory wool adds warmth underfoot; lighter colour needs more care in a high-traffic space.</p>
+            <a class="link" href="http://127.0.0.1:8765/nordhem/product/valle-wool-rug" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Curtains (blackout) <span class="req">blackout lining</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Cushions &amp; throw </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Wall art </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div></section><section class="room" id="children-s-bedroom"><h2>Children&#x27;s Bedroom</h2><p class="roomstyle">Room style: playful, natural, soft, rounded, kids, children · sage, sky blue, blush, mustard, white, natural, oak</p><div class="cat"><h3>Furniture</h3><div class="item"><h4>Kids bed <span class="req">single, low height or with guard rail</span></h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/kids-oak-single-bed" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cmVjdCB4PSI2MCIgeT0iMTEwIiB3aWR0aD0iNDAiIGhlaWdodD0iMTcwIiByeD0iNiIgZmlsbD0iI2NkYWE3OCIvPjxyZWN0IHg9IjMwMCIgeT0iMTcwIiB3aWR0aD0iNDAiIGhlaWdodD0iMTEwIiByeD0iNiIgZmlsbD0iI2NkYWE3OCIvPjxyZWN0IHg9Ijk1IiB5PSIyMDAiIHdpZHRoPSIyMTAiIGhlaWdodD0iNDUiIGZpbGw9IiM5MzdhNTYiLz48cmVjdCB4PSI5NSIgeT0iMTc1IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjM1IiByeD0iMTAiIGZpbGw9IiNmMmVkZTQiLz48cmVjdCB4PSIxMTAiIHk9IjE1NSIgd2lkdGg9IjcwIiBoZWlnaHQ9IjMwIiByeD0iMTAiIGZpbGw9IiNlN2YwZTQiLz48cGF0aCBkPSJNMTAwIDE1MCBIMzAwIiBzdHJva2U9IiM5MzdhNTYiIHN0cm9rZS13aWR0aD0iOCIvPjwvc3ZnPg==" alt="Mori Kids Single Bed with Guard Rail, Oak" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/kids-oak-single-bed" target="_blank" rel="noopener">Mori Kids Single Bed with Guard Rail, Oak</a></h5>
+            <p class="price">890.00 USD</p>
+            <p class="score">9.2/10 fit</p>
+            <p class="reason">Low oak bed with rounded corners and a removable rail is safe now and grows with the child.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/kids-oak-single-bed" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Desk &amp; chair </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Storage / toy storage </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Fixtures &amp; Fittings</h3><div class="item"><h4>Wardrobe </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Finishes &amp; Materials</h3><div class="item"><h4>Flooring </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Wall paint / wallpaper <span class="req">washable</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Lighting &amp; Electrical</h3><div class="item"><h4>Ceiling light </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48bGluZSB4MT0iMjAwIiB5MT0iMjAiIHgyPSIyMDAiIHkyPSIxMjAiIHN0cm9rZT0iIzJlMmEyNyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTExMCAyMjAgUTExMCAxMjAgMjAwIDEyMCBRMjkwIDEyMCAyOTAgMjIwIFoiIGZpbGw9IiNjZGFhNzgiLz48cGF0aCBkPSJNMTMwIDIxMCBRMTM1IDE0MCAyMDAgMTM1IE0yNzAgMjEwIFEyNjUgMTQwIDIwMCAxMzUgTTIwMCAxMzUgVjIxNSIgc3Ryb2tlPSIjOTM3YTU2IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjIyIiByeD0iNDAiIHJ5PSI4IiBmaWxsPSIjZmZmM2Q2Ii8+PC9zdmc+" alt="Kago Rattan Pendant Light" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">Kago Rattan Pendant Light</a></h5>
+            <p class="price">220.00 USD</p>
+            <p class="score">8.6/10 fit</p>
+            <p class="reason">Hand-woven rattan casts warm patterned light and brings natural texture overhead.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Night light / desk lamp </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Switches &amp; sockets <span class="req">matte finish matching the room&#x27;s hardware</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Decor &amp; Soft Furnishings</h3><div class="item"><h4>Bedding </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Play rug <span class="req">washable</span></h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/sage-kids-play-rug" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNNjAgMjUwIEwxMjAgMTMwIEwzNDAgMTMwIEwyODAgMjUwIFoiIGZpbGw9IiNhYWJlYTAiLz48cGF0aCBkPSJNODUgMjM4IEwxMzIgMTQyIEwzMjIgMTQyIEwyNzUgMjM4IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdhODg3MyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48L3N2Zz4=" alt="Washable Kids Play Rug, Sage" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/sage-kids-play-rug" target="_blank" rel="noopener">Washable Kids Play Rug, Sage</a></h5>
+            <p class="price">210.00 USD</p>
+            <p class="score">9.0/10 fit</p>
+            <p class="reason">Machine-washable cotton in soft sage is practical for play and fits the room&#x27;s calm, natural palette.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/sage-kids-play-rug" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Curtains <span class="req">blackout</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Wall decor </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div></section><section class="room" id="guest-bedroom"><h2>Guest Bedroom</h2><div class="cat"><h3>Furniture</h3><div class="item"><h4>Bed frame <span class="req">queen size</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Bedside tables </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Luggage bench / chair </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Fixtures &amp; Fittings</h3><div class="item"><h4>Wardrobe </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Finishes &amp; Materials</h3><div class="item"><h4>Flooring </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Wall paint </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Lighting &amp; Electrical</h3><div class="item"><h4>Ceiling light </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48bGluZSB4MT0iMjAwIiB5MT0iMjAiIHgyPSIyMDAiIHkyPSIxMjAiIHN0cm9rZT0iIzJlMmEyNyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTExMCAyMjAgUTExMCAxMjAgMjAwIDEyMCBRMjkwIDEyMCAyOTAgMjIwIFoiIGZpbGw9IiNjZGFhNzgiLz48cGF0aCBkPSJNMTMwIDIxMCBRMTM1IDE0MCAyMDAgMTM1IE0yNzAgMjEwIFEyNjUgMTQwIDIwMCAxMzUgTTIwMCAxMzUgVjIxNSIgc3Ryb2tlPSIjOTM3YTU2IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjIyIiByeD0iNDAiIHJ5PSI4IiBmaWxsPSIjZmZmM2Q2Ii8+PC9zdmc+" alt="Kago Rattan Pendant Light" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">Kago Rattan Pendant Light</a></h5>
+            <p class="price">220.00 USD</p>
+            <p class="score">8.6/10 fit</p>
+            <p class="reason">Hand-woven rattan casts warm patterned light and brings natural texture overhead.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Bedside lamps </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Switches &amp; sockets <span class="req">matte finish matching the room&#x27;s hardware</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Decor &amp; Soft Furnishings</h3><div class="item"><h4>Bedding </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Rug </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/sen-jute-rug" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNNjAgMjUwIEwxMjAgMTMwIEwzNDAgMTMwIEwyODAgMjUwIFoiIGZpbGw9IiNiZWE1N2QiLz48cGF0aCBkPSJNODUgMjM4IEwxMzIgMTQyIEwzMjIgMTQyIEwyNzUgMjM4IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg4NzY1YSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48L3N2Zz4=" alt="Sen Hand-Woven Jute Rug 200x300" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/sen-jute-rug" target="_blank" rel="noopener">Sen Hand-Woven Jute Rug 200x300</a></h5>
+            <p class="price">520.00 USD</p>
+            <p class="score">8.7/10 fit</p>
+            <p class="reason">Natural jute in the right 200 x 300 cm size grounds the seating area with organic texture.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/sen-jute-rug" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Curtains </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Wall art </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/round-oak-mirror" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxOTAiIHI9IjEyMCIgZmlsbD0iI2M4YTU3MyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjE5MCIgcj0iMTA4IiBmaWxsPSIjZTNlOGVhIi8+PHBhdGggZD0iTTE0MCAxNDAgTDE3MCAxMTAgTTE1MCAxNjUgTDE5NSAxMjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2Ii8+PC9zdmc+" alt="Round Oak Frame Mirror 70 cm" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/round-oak-mirror" target="_blank" rel="noopener">Round Oak Frame Mirror 70 cm</a></h5>
+            <p class="price">240.00 USD</p>
+            <p class="score">8.5/10 fit</p>
+            <p class="reason">A slim oak frame softens the wall and repeats the timber used throughout the home.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/round-oak-mirror" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div></div></section><section class="room" id="kitchen"><h2>Kitchen</h2><div class="cat"><h3>Furniture</h3><div class="item"><h4>Bar / counter stools <span class="req">counter height ~65 cm</span></h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/sora-oak-counter-stool" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cmVjdCB4PSIxNTAiIHk9IjE1MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIyMiIgcng9IjgiIGZpbGw9IiNjOGE1NzMiLz48cGF0aCBkPSJNMTYwIDE3MiBMMTQ1IDMwMCBNMjQwIDE3MiBMMjU1IDMwMCBNMTYzIDI1MCBIMjM3IiBzdHJva2U9IiM5MDc2NTIiIHN0cm9rZS13aWR0aD0iOSIgZmlsbD0ibm9uZSIvPjwvc3ZnPg==" alt="Sora Oak Counter Stool" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/sora-oak-counter-stool" target="_blank" rel="noopener">Sora Oak Counter Stool</a></h5>
+            <p class="price">260.00 USD</p>
+            <p class="score">8.9/10 fit</p>
+            <p class="reason">Oak frame with a woven paper-cord seat ties the kitchen to the living spaces; correct 65 cm counter height.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/sora-oak-counter-stool" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Breakfast table </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Fixtures &amp; Fittings</h3><div class="item"><h4>Kitchen cabinets <span class="req">matte, handleless or slim pulls</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Kitchen sink <span class="req">undermount</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Kitchen faucet <span class="req">pull-down, matte black or brushed</span></h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/matte-black-pull-down-faucet" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNNjAgMjUwIEwxMjAgMTMwIEwzNDAgMTMwIEwyODAgMjUwIFoiIGZpbGw9IiMyMzIzMjMiLz48cGF0aCBkPSJNODUgMjM4IEwxMzIgMTQyIEwzMjIgMTQyIEwyNzUgMjM4IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE5MTkxOSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48L3N2Zz4=" alt="Kanso Pull-Down Kitchen Faucet, Matte Black" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/matte-black-pull-down-faucet" target="_blank" rel="noopener">Kanso Pull-Down Kitchen Faucet, Matte Black</a></h5>
+            <p class="price">340.00 USD</p>
+            <p class="score">8.7/10 fit</p>
+            <p class="reason">Matte black pull-down tap is minimal and practical, and matches the black accents used across the home.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/matte-black-pull-down-faucet" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Cabinet hardware </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Appliances &amp; Equipment</h3><div class="item"><h4>Refrigerator </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Oven </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/built-in-oven-black" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cmVjdCB4PSI4MCIgeT0iNzAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiByeD0iOCIgZmlsbD0iIzI4MjgyOCIvPjxyZWN0IHg9IjEwNSIgeT0iMTMwIiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjE1MCIgcng9IjYiIGZpbGw9IiM0YTQ3NDMiLz48cmVjdCB4PSIxMzAiIHk9IjExOCIgd2lkdGg9IjE0MCIgaGVpZ2h0PSI2IiByeD0iMyIgZmlsbD0iIzhiODY4MSIvPjxjaXJjbGUgY3g9IjI4MCIgY3k9Ijk1IiByPSI5IiBmaWxsPSIjOGI4NjgxIi8+PGNpcmNsZSBjeD0iMTIwIiBjeT0iOTUiIHI9IjkiIGZpbGw9IiM4Yjg2ODEiLz48L3N2Zz4=" alt="Built-in Pyrolytic Oven, Matte Black" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/built-in-oven-black" target="_blank" rel="noopener">Built-in Pyrolytic Oven, Matte Black</a></h5>
+            <p class="price">1,890.00 USD</p>
+            <p class="score">8.1/10 fit</p>
+            <p class="reason">Matte black, minimal controls - disappears into dark or oak cabinetry; self-cleaning is a bonus.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/built-in-oven-black" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Cooktop / hob </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/induction-cooktop-80" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNNjAgMjUwIEwxMTAgMTQwIEwzNDAgMTQwIEwyOTAgMjUwIFoiIGZpbGw9IiMxOTE5MTkiLz48ZWxsaXBzZSBjeD0iMTUwIiBjeT0iMTcwIiByeD0iMzgiIHJ5PSIxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI2NjYwIiBzdHJva2Utd2lkdGg9IjMiLz48ZWxsaXBzZSBjeD0iMjcwIiBjeT0iMTcwIiByeD0iMzgiIHJ5PSIxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI2NjYwIiBzdHJva2Utd2lkdGg9IjMiLz48ZWxsaXBzZSBjeD0iMTMwIiBjeT0iMjIwIiByeD0iMzgiIHJ5PSIxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI2NjYwIiBzdHJva2Utd2lkdGg9IjMiLz48ZWxsaXBzZSBjeD0iMjUwIiBjeT0iMjIwIiByeD0iMzgiIHJ5PSIxNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNmI2NjYwIiBzdHJva2Utd2lkdGg9IjMiLz48L3N2Zz4=" alt="Induction Cooktop 80 cm, Black Glass" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/induction-cooktop-80" target="_blank" rel="noopener">Induction Cooktop 80 cm, Black Glass</a></h5>
+            <p class="price">1,450.00 USD</p>
+            <p class="score">7.4/10 fit</p>
+            <p class="reason">Flush black induction is sleek and safe; black glass is slightly glossier than the matte finishes elsewhere.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/induction-cooktop-80" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Range hood </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Dishwasher </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Microwave </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Finishes &amp; Materials</h3><div class="item"><h4>Countertop </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Backsplash tile </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/zellige-backsplash-cream" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cmVjdCB4PSIxMDAiIHk9IjEwMCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIHJ4PSIyMCIgZmlsbD0iI2YwZThkNiIvPjwvc3ZnPg==" alt="Cream Zellige Backsplash Wall Tile" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/zellige-backsplash-cream" target="_blank" rel="noopener">Cream Zellige Backsplash Wall Tile</a></h5>
+            <p class="price">89.00 USD</p>
+            <p class="score">9.0/10 fit</p>
+            <p class="reason">Handmade cream zellige adds gentle variation and light reflection without breaking the calm palette.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/zellige-backsplash-cream" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Floor tile <span class="req">slip-resistant</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Lighting &amp; Electrical</h3><div class="item"><h4>Pendants over island </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48bGluZSB4MT0iMjAwIiB5MT0iMjAiIHgyPSIyMDAiIHkyPSIxMjAiIHN0cm9rZT0iIzJlMmEyNyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTExMCAyMjAgUTExMCAxMjAgMjAwIDEyMCBRMjkwIDEyMCAyOTAgMjIwIFoiIGZpbGw9IiNjZGFhNzgiLz48cGF0aCBkPSJNMTMwIDIxMCBRMTM1IDE0MCAyMDAgMTM1IE0yNzAgMjEwIFEyNjUgMTQwIDIwMCAxMzUgTTIwMCAxMzUgVjIxNSIgc3Ryb2tlPSIjOTM3YTU2IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjIyIiByeD0iNDAiIHJ5PSI4IiBmaWxsPSIjZmZmM2Q2Ii8+PC9zdmc+" alt="Kago Rattan Pendant Light" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">Kago Rattan Pendant Light</a></h5>
+            <p class="price">220.00 USD</p>
+            <p class="score">8.6/10 fit</p>
+            <p class="reason">Hand-woven rattan casts warm patterned light and brings natural texture overhead.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Under-cabinet lighting </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Recessed / ceiling lights </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Switches &amp; sockets <span class="req">matte finish matching the room&#x27;s hardware</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Decor &amp; Soft Furnishings</h3><div class="item"><h4>Kitchen textiles </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Accessories </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Herb planters </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div></section><section class="room" id="bathroom"><h2>Bathroom</h2><div class="cat"><h3>Furniture</h3><div class="item"><h4>Vanity unit <span class="req">wall-hung, moisture resistant</span></h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/hinoki-oak-vanity" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cmVjdCB4PSI3MCIgeT0iMTUwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZThlMWQ1Ii8+PGVsbGlwc2UgY3g9IjIwMCIgY3k9IjE1MCIgcng9IjU1IiByeT0iMTIiIGZpbGw9IiNmNGVmZTYiLz48cmVjdCB4PSI4MCIgeT0iMTcyIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjkwIiBmaWxsPSIjYzNhMDczIi8+PGxpbmUgeDE9IjIwMCIgeTE9IjE4MCIgeDI9IjIwMCIgeTI9IjI1NSIgc3Ryb2tlPSIjOGM3MzUyIiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSIxOTAiIHk9Ijk1IiB3aWR0aD0iMjAiIGhlaWdodD0iNTAiIHJ4PSI1IiBmaWxsPSIjMmUyYTI3Ii8+PC9zdmc+" alt="Hinoki Wall-Hung Oak Vanity 80 cm" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/hinoki-oak-vanity" target="_blank" rel="noopener">Hinoki Wall-Hung Oak Vanity 80 cm</a></h5>
+            <p class="price">1,100.00 USD</p>
+            <p class="score">8.8/10 fit</p>
+            <p class="reason">Wall-hung oak with a matte stone top keeps the floor clear and suits a spa-like bathroom; moisture-resistant core.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/hinoki-oak-vanity" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div></div><div class="cat"><h3>Fixtures &amp; Fittings</h3><div class="item"><h4>Toilet <span class="req">wall-hung</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Washbasin </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/stone-vessel-basin" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cmVjdCB4PSI2MCIgeT0iMjUwIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZDlkMmM2Ii8+PHBhdGggZD0iTTExMCAxNjAgSDI5MCBRMjg1IDI1MCAyMDAgMjUwIFExMTUgMjUwIDExMCAxNjAgWiIgZmlsbD0iI2UxZDJiOSIvPjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxNjAiIHJ4PSI5MCIgcnk9IjIwIiBmaWxsPSIjZmNlYmNmIi8+PC9zdmc+" alt="Travertine Vessel Basin" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/stone-vessel-basin" target="_blank" rel="noopener">Travertine Vessel Basin</a></h5>
+            <p class="price">420.00 USD</p>
+            <p class="score">8.9/10 fit</p>
+            <p class="reason">Honed travertine is natural and tactile - a beautiful focal point that pairs with the oak vanity.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/stone-vessel-basin" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Basin faucet </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Shower set <span class="req">rain shower + hand shower</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Towel rail &amp; accessories </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Appliances &amp; Equipment</h3><div class="item"><h4>Exhaust fan </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Finishes &amp; Materials</h3><div class="item"><h4>Floor tile <span class="req">slip-resistant R10+</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Wall tile </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/zellige-backsplash-cream" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cmVjdCB4PSIxMDAiIHk9IjEwMCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIHJ4PSIyMCIgZmlsbD0iI2YwZThkNiIvPjwvc3ZnPg==" alt="Cream Zellige Backsplash Wall Tile" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/zellige-backsplash-cream" target="_blank" rel="noopener">Cream Zellige Backsplash Wall Tile</a></h5>
+            <p class="price">89.00 USD</p>
+            <p class="score">9.0/10 fit</p>
+            <p class="reason">Handmade cream zellige adds gentle variation and light reflection without breaking the calm palette.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/zellige-backsplash-cream" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div></div><div class="cat"><h3>Lighting &amp; Electrical</h3><div class="item"><h4>Mirror light / vanity light <span class="req">IP44 rated</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Ceiling light <span class="req">IP65 rated</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Switches &amp; sockets <span class="req">matte finish matching the room&#x27;s hardware</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Decor &amp; Soft Furnishings</h3><div class="item"><h4>Mirror </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/round-oak-mirror" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxOTAiIHI9IjEyMCIgZmlsbD0iI2M4YTU3MyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjE5MCIgcj0iMTA4IiBmaWxsPSIjZTNlOGVhIi8+PHBhdGggZD0iTTE0MCAxNDAgTDE3MCAxMTAgTTE1MCAxNjUgTDE5NSAxMjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2Ii8+PC9zdmc+" alt="Round Oak Frame Mirror 70 cm" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/round-oak-mirror" target="_blank" rel="noopener">Round Oak Frame Mirror 70 cm</a></h5>
+            <p class="price">240.00 USD</p>
+            <p class="score">8.5/10 fit</p>
+            <p class="reason">A slim oak frame softens the wall and repeats the timber used throughout the home.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/round-oak-mirror" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Towels </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/waffle-cotton-towel" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cmVjdCB4PSI5MCIgeT0iMTkwIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjQ1IiByeD0iMTAiIGZpbGw9IiNkN2MzYTUiLz48cmVjdCB4PSIxMDAiIHk9IjE1MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI0NSIgcng9IjEwIiBmaWxsPSIjZjBkYWI4Ii8+PHJlY3QgeD0iMTEwIiB5PSIxMTAiIHdpZHRoPSIxODAiIGhlaWdodD0iNDUiIHJ4PSIxMCIgZmlsbD0iI2Q3YzNhNSIvPjwvc3ZnPg==" alt="Waffle Cotton Bath Towel, Sand" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/waffle-cotton-towel" target="_blank" rel="noopener">Waffle Cotton Bath Towel, Sand</a></h5>
+            <p class="price">45.00 USD</p>
+            <p class="score">8.0/10 fit</p>
+            <p class="reason">Sand-coloured organic waffle cotton is soft, quick-drying and on-palette.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/waffle-cotton-towel" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Bath mat </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Bath accessories </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div></section><section class="room" id="master-bathroom"><h2>Master Bathroom</h2><div class="cat"><h3>Furniture</h3><div class="item"><h4>Double vanity <span class="req">wall-hung, 120-150 cm</span></h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/hinoki-oak-vanity" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cmVjdCB4PSI3MCIgeT0iMTUwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZThlMWQ1Ii8+PGVsbGlwc2UgY3g9IjIwMCIgY3k9IjE1MCIgcng9IjU1IiByeT0iMTIiIGZpbGw9IiNmNGVmZTYiLz48cmVjdCB4PSI4MCIgeT0iMTcyIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjkwIiBmaWxsPSIjYzNhMDczIi8+PGxpbmUgeDE9IjIwMCIgeTE9IjE4MCIgeDI9IjIwMCIgeTI9IjI1NSIgc3Ryb2tlPSIjOGM3MzUyIiBzdHJva2Utd2lkdGg9IjMiLz48cmVjdCB4PSIxOTAiIHk9Ijk1IiB3aWR0aD0iMjAiIGhlaWdodD0iNTAiIHJ4PSI1IiBmaWxsPSIjMmUyYTI3Ii8+PC9zdmc+" alt="Hinoki Wall-Hung Oak Vanity 80 cm" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/hinoki-oak-vanity" target="_blank" rel="noopener">Hinoki Wall-Hung Oak Vanity 80 cm</a></h5>
+            <p class="price">1,100.00 USD</p>
+            <p class="score">8.8/10 fit</p>
+            <p class="reason">Wall-hung oak with a matte stone top keeps the floor clear and suits a spa-like bathroom; moisture-resistant core.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/hinoki-oak-vanity" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div></div><div class="cat"><h3>Fixtures &amp; Fittings</h3><div class="item"><h4>Freestanding bathtub </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Bath filler </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Toilet </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Washbasins </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/stone-vessel-basin" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cmVjdCB4PSI2MCIgeT0iMjUwIiB3aWR0aD0iMjgwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZDlkMmM2Ii8+PHBhdGggZD0iTTExMCAxNjAgSDI5MCBRMjg1IDI1MCAyMDAgMjUwIFExMTUgMjUwIDExMCAxNjAgWiIgZmlsbD0iI2UxZDJiOSIvPjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIxNjAiIHJ4PSI5MCIgcnk9IjIwIiBmaWxsPSIjZmNlYmNmIi8+PC9zdmc+" alt="Travertine Vessel Basin" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/stone-vessel-basin" target="_blank" rel="noopener">Travertine Vessel Basin</a></h5>
+            <p class="price">420.00 USD</p>
+            <p class="score">8.9/10 fit</p>
+            <p class="reason">Honed travertine is natural and tactile - a beautiful focal point that pairs with the oak vanity.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/stone-vessel-basin" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Basin faucets </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Walk-in shower set </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Towel rail &amp; accessories </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Appliances &amp; Equipment</h3><div class="item"><h4>Heated towel rail / exhaust fan </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Finishes &amp; Materials</h3><div class="item"><h4>Floor tile / stone </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Wall tile </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/zellige-backsplash-cream" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cmVjdCB4PSIxMDAiIHk9IjEwMCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSIyMDAiIHJ4PSIyMCIgZmlsbD0iI2YwZThkNiIvPjwvc3ZnPg==" alt="Cream Zellige Backsplash Wall Tile" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/zellige-backsplash-cream" target="_blank" rel="noopener">Cream Zellige Backsplash Wall Tile</a></h5>
+            <p class="price">89.00 USD</p>
+            <p class="score">9.0/10 fit</p>
+            <p class="reason">Handmade cream zellige adds gentle variation and light reflection without breaking the calm palette.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/zellige-backsplash-cream" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div></div><div class="cat"><h3>Lighting &amp; Electrical</h3><div class="item"><h4>Vanity wall lights <span class="req">IP44 rated</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Ceiling / pendant light <span class="req">IP rated for bathrooms</span></h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48bGluZSB4MT0iMjAwIiB5MT0iMjAiIHgyPSIyMDAiIHkyPSIxMjAiIHN0cm9rZT0iIzJlMmEyNyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTExMCAyMjAgUTExMCAxMjAgMjAwIDEyMCBRMjkwIDEyMCAyOTAgMjIwIFoiIGZpbGw9IiNjZGFhNzgiLz48cGF0aCBkPSJNMTMwIDIxMCBRMTM1IDE0MCAyMDAgMTM1IE0yNzAgMjEwIFEyNjUgMTQwIDIwMCAxMzUgTTIwMCAxMzUgVjIxNSIgc3Ryb2tlPSIjOTM3YTU2IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjIyIiByeD0iNDAiIHJ5PSI4IiBmaWxsPSIjZmZmM2Q2Ii8+PC9zdmc+" alt="Kago Rattan Pendant Light" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">Kago Rattan Pendant Light</a></h5>
+            <p class="price">220.00 USD</p>
+            <p class="score">8.6/10 fit</p>
+            <p class="reason">Hand-woven rattan casts warm patterned light and brings natural texture overhead.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Switches &amp; sockets <span class="req">matte finish matching the room&#x27;s hardware</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Decor &amp; Soft Furnishings</h3><div class="item"><h4>Mirrors </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/round-oak-mirror" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxOTAiIHI9IjEyMCIgZmlsbD0iI2M4YTU3MyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjE5MCIgcj0iMTA4IiBmaWxsPSIjZTNlOGVhIi8+PHBhdGggZD0iTTE0MCAxNDAgTDE3MCAxMTAgTTE1MCAxNjUgTDE5NSAxMjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2Ii8+PC9zdmc+" alt="Round Oak Frame Mirror 70 cm" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/round-oak-mirror" target="_blank" rel="noopener">Round Oak Frame Mirror 70 cm</a></h5>
+            <p class="price">240.00 USD</p>
+            <p class="score">8.5/10 fit</p>
+            <p class="reason">A slim oak frame softens the wall and repeats the timber used throughout the home.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/round-oak-mirror" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Towels </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/waffle-cotton-towel" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cmVjdCB4PSI5MCIgeT0iMTkwIiB3aWR0aD0iMjIwIiBoZWlnaHQ9IjQ1IiByeD0iMTAiIGZpbGw9IiNkN2MzYTUiLz48cmVjdCB4PSIxMDAiIHk9IjE1MCIgd2lkdGg9IjIwMCIgaGVpZ2h0PSI0NSIgcng9IjEwIiBmaWxsPSIjZjBkYWI4Ii8+PHJlY3QgeD0iMTEwIiB5PSIxMTAiIHdpZHRoPSIxODAiIGhlaWdodD0iNDUiIHJ4PSIxMCIgZmlsbD0iI2Q3YzNhNSIvPjwvc3ZnPg==" alt="Waffle Cotton Bath Towel, Sand" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/waffle-cotton-towel" target="_blank" rel="noopener">Waffle Cotton Bath Towel, Sand</a></h5>
+            <p class="price">45.00 USD</p>
+            <p class="score">8.0/10 fit</p>
+            <p class="reason">Sand-coloured organic waffle cotton is soft, quick-drying and on-palette.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/waffle-cotton-towel" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Bath mat </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Plants </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Bath accessories </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div></section><section class="room" id="entrance-foyer"><h2>Entrance / Foyer</h2><div class="cat"><h3>Furniture</h3><div class="item"><h4>Console table </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/oak-console-table" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMTUwIiByeD0iMTMwIiByeT0iMTAiIGZpbGw9IiNkNGFkN2IiLz48cmVjdCB4PSI3MCIgeT0iMTUwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjE2IiBmaWxsPSIjODg2ZjRmIi8+PHJlY3QgeD0iMTEwIiB5PSIxNjYiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxMzQiIGZpbGw9IiM4ODZmNGYiLz48cmVjdCB4PSIyNzYiIHk9IjE2NiIgd2lkdGg9IjE0IiBoZWlnaHQ9IjEzNCIgZmlsbD0iIzg4NmY0ZiIvPjwvc3ZnPg==" alt="Ren Oak Console Table" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/oak-console-table" target="_blank" rel="noopener">Ren Oak Console Table</a></h5>
+            <p class="price">780.00 USD</p>
+            <p class="score">8.6/10 fit</p>
+            <p class="reason">Slim solid-oak console with rounded edges suits a narrow entrance and sets the home&#x27;s tone at the door.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/oak-console-table" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Bench / shoe storage </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Fixtures &amp; Fittings</h3><div class="item"><h4>Coat hooks / rack </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Door hardware </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Appliances &amp; Equipment</h3><div class="item"><h4>Smart doorbell / lock </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Finishes &amp; Materials</h3><div class="item"><h4>Floor tile <span class="req">hard-wearing, slip-resistant</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Wall paint / panelling </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Lighting &amp; Electrical</h3><div class="item"><h4>Pendant / ceiling light </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48bGluZSB4MT0iMjAwIiB5MT0iMjAiIHgyPSIyMDAiIHkyPSIxMjAiIHN0cm9rZT0iIzJlMmEyNyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTExMCAyMjAgUTExMCAxMjAgMjAwIDEyMCBRMjkwIDEyMCAyOTAgMjIwIFoiIGZpbGw9IiNjZGFhNzgiLz48cGF0aCBkPSJNMTMwIDIxMCBRMTM1IDE0MCAyMDAgMTM1IE0yNzAgMjEwIFEyNjUgMTQwIDIwMCAxMzUgTTIwMCAxMzUgVjIxNSIgc3Ryb2tlPSIjOTM3YTU2IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjIyIiByeD0iNDAiIHJ5PSI4IiBmaWxsPSIjZmZmM2Q2Ii8+PC9zdmc+" alt="Kago Rattan Pendant Light" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">Kago Rattan Pendant Light</a></h5>
+            <p class="price">220.00 USD</p>
+            <p class="score">8.6/10 fit</p>
+            <p class="reason">Hand-woven rattan casts warm patterned light and brings natural texture overhead.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Wall lights </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Switches &amp; sockets <span class="req">matte finish matching the room&#x27;s hardware</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Decor &amp; Soft Furnishings</h3><div class="item"><h4>Mirror </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/round-oak-mirror" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIxOTAiIHI9IjEyMCIgZmlsbD0iI2M4YTU3MyIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjE5MCIgcj0iMTA4IiBmaWxsPSIjZTNlOGVhIi8+PHBhdGggZD0iTTE0MCAxNDAgTDE3MCAxMTAgTTE1MCAxNjUgTDE5NSAxMjAiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2Ii8+PC9zdmc+" alt="Round Oak Frame Mirror 70 cm" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/round-oak-mirror" target="_blank" rel="noopener">Round Oak Frame Mirror 70 cm</a></h5>
+            <p class="price">240.00 USD</p>
+            <p class="score">8.5/10 fit</p>
+            <p class="reason">A slim oak frame softens the wall and repeats the timber used throughout the home.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/round-oak-mirror" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Runner / doormat </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Vase &amp; decor </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Wall art </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div></section><section class="room" id="family-room"><h2>Family Room</h2><div class="cat"><h3>Furniture</h3><div class="item"><h4>Sectional sofa <span class="req">L-shape, performance fabric (kid/pet friendly)</span></h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/arc-linen-sofa" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cmVjdCB4PSI3MCIgeT0iMTcwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjcwIiByeD0iMjIiIGZpbGw9IiNkZWQzYmUiLz48cmVjdCB4PSI1NSIgeT0iMjE1IiB3aWR0aD0iMjkwIiBoZWlnaHQ9IjYwIiByeD0iMjAiIGZpbGw9IiM5Zjk3ODgiLz48cmVjdCB4PSI5MCIgeT0iMjI1IiB3aWR0aD0iMTA1IiBoZWlnaHQ9IjMwIiByeD0iMTAiIGZpbGw9IiNmOGVjZDQiLz48cmVjdCB4PSIyMDUiIHk9IjIyNSIgd2lkdGg9IjEwNSIgaGVpZ2h0PSIzMCIgcng9IjEwIiBmaWxsPSIjZjhlY2Q0Ii8+PHJlY3QgeD0iODAiIHk9IjI3NSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjIyIiBmaWxsPSIjYjk4YjVhIi8+PHJlY3QgeD0iMzEwIiB5PSIyNzUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIyMiIgZmlsbD0iI2I5OGI1YSIvPjwvc3ZnPg==" alt="Arc 3-Seater Sofa in Natural Linen" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/arc-linen-sofa" target="_blank" rel="noopener">Arc 3-Seater Sofa in Natural Linen</a></h5>
+            <p class="price">1,890.00 USD</p>
+            <p class="score">9.3/10 fit</p>
+            <p class="reason">Low, washed-linen silhouette on an oak base is textbook Japandi, and at 220 cm it fits the wall with room to spare.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/arc-linen-sofa" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article>
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/hana-boucle-sofa" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cmVjdCB4PSI3MCIgeT0iMTcwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjcwIiByeD0iMjIiIGZpbGw9IiNlY2U2ZGEiLz48cmVjdCB4PSI1NSIgeT0iMjE1IiB3aWR0aD0iMjkwIiBoZWlnaHQ9IjYwIiByeD0iMjAiIGZpbGw9IiNhOWE1OWMiLz48cmVjdCB4PSI5MCIgeT0iMjI1IiB3aWR0aD0iMTA1IiBoZWlnaHQ9IjMwIiByeD0iMTAiIGZpbGw9IiNmZmZmZjQiLz48cmVjdCB4PSIyMDUiIHk9IjIyNSIgd2lkdGg9IjEwNSIgaGVpZ2h0PSIzMCIgcng9IjEwIiBmaWxsPSIjZmZmZmY0Ii8+PHJlY3QgeD0iODAiIHk9IjI3NSIgd2lkdGg9IjEwIiBoZWlnaHQ9IjIyIiBmaWxsPSIjMmUyYTI3Ii8+PHJlY3QgeD0iMzEwIiB5PSIyNzUiIHdpZHRoPSIxMCIgaGVpZ2h0PSIyMiIgZmlsbD0iIzJlMmEyNyIvPjwvc3ZnPg==" alt="Hana Boucle Sofa" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/hana-boucle-sofa" target="_blank" rel="noopener">Hana Boucle Sofa</a></h5>
+            <p class="price">2,290.00 USD</p>
+            <p class="score">8.4/10 fit</p>
+            <p class="reason">Rounded ivory boucle adds softness and texture; the black legs echo the accent palette, though boucle shows wear sooner than linen.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/hana-boucle-sofa" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Ottoman / coffee table </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/kumo-round-coffee-table" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjE1IiByeD0iMTIwIiByeT0iMjgiIGZpbGw9IiNkYmIzN2QiLz48cmVjdCB4PSI4MCIgeT0iMjE1IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjE2IiBmaWxsPSIjOGQ3MzUwIi8+PHJlY3QgeD0iMTEwIiB5PSIyMzEiIHdpZHRoPSIxNCIgaGVpZ2h0PSI2OSIgZmlsbD0iIzhkNzM1MCIvPjxyZWN0IHg9IjI3NiIgeT0iMjMxIiB3aWR0aD0iMTQiIGhlaWdodD0iNjkiIGZpbGw9IiM4ZDczNTAiLz48L3N2Zz4=" alt="Kumo Round Coffee Table, Solid Oak" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/kumo-round-coffee-table" target="_blank" rel="noopener">Kumo Round Coffee Table, Solid Oak</a></h5>
+            <p class="price">640.00 USD</p>
+            <p class="score">9.1/10 fit</p>
+            <p class="reason">Solid oak, soft round edges and a matte oil finish match the floor tone exactly - an easy anchor piece.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/kumo-round-coffee-table" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article>
+        <article class="card">
+          <a href="http://127.0.0.1:8765/nordhem/product/stilla-walnut-coffee-table" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjE1IiByeD0iMTIwIiByeT0iMjgiIGZpbGw9IiM3YjU5M2QiLz48cmVjdCB4PSI4MCIgeT0iMjE1IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjE2IiBmaWxsPSIjNGYzOTI3Ii8+PHJlY3QgeD0iMTEwIiB5PSIyMzEiIHdpZHRoPSIxNCIgaGVpZ2h0PSI2OSIgZmlsbD0iIzRmMzkyNyIvPjxyZWN0IHg9IjI3NiIgeT0iMjMxIiB3aWR0aD0iMTQiIGhlaWdodD0iNjkiIGZpbGw9IiM0ZjM5MjciLz48L3N2Zz4=" alt="Stilla Walnut Coffee Table" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Nordhem Living</p>
+            <h5><a href="http://127.0.0.1:8765/nordhem/product/stilla-walnut-coffee-table" target="_blank" rel="noopener">Stilla Walnut Coffee Table</a></h5>
+            <p class="price">720.00 USD</p>
+            <p class="score">7.6/10 fit</p>
+            <p class="reason">Walnut gives a richer contrast to the light floor; works well if you want a deeper accent in the room.</p>
+            <a class="link" href="http://127.0.0.1:8765/nordhem/product/stilla-walnut-coffee-table" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Media unit </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Game / side tables </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Fixtures &amp; Fittings</h3><div class="item"><h4>Built-in storage </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Appliances &amp; Equipment</h3><div class="item"><h4>Television <span class="req">65-75 inch</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Sound bar / speakers </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Finishes &amp; Materials</h3><div class="item"><h4>Flooring </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Wall paint </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Lighting &amp; Electrical</h3><div class="item"><h4>Ceiling light </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48bGluZSB4MT0iMjAwIiB5MT0iMjAiIHgyPSIyMDAiIHkyPSIxMjAiIHN0cm9rZT0iIzJlMmEyNyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTExMCAyMjAgUTExMCAxMjAgMjAwIDEyMCBRMjkwIDEyMCAyOTAgMjIwIFoiIGZpbGw9IiNjZGFhNzgiLz48cGF0aCBkPSJNMTMwIDIxMCBRMTM1IDE0MCAyMDAgMTM1IE0yNzAgMjEwIFEyNjUgMTQwIDIwMCAxMzUgTTIwMCAxMzUgVjIxNSIgc3Ryb2tlPSIjOTM3YTU2IiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMjIyIiByeD0iNDAiIHJ5PSI4IiBmaWxsPSIjZmZmM2Q2Ii8+PC9zdmc+" alt="Kago Rattan Pendant Light" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">Kago Rattan Pendant Light</a></h5>
+            <p class="price">220.00 USD</p>
+            <p class="score">8.6/10 fit</p>
+            <p class="reason">Hand-woven rattan casts warm patterned light and brings natural texture overhead.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/rattan-pendant-light" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Floor lamp </h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/toki-paper-floor-lamp" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNMTUwIDcwIEgyNTAgTDI3MCAxNTAgSDEzMCBaIiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMTk2IiB5PSIxNTAiIHdpZHRoPSI4IiBoZWlnaHQ9IjE0MCIgZmlsbD0iI2I5OGI1YSIvPjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyOTUiIHJ4PSI0NSIgcnk9IjkiIGZpbGw9IiNiOThiNWEiLz48L3N2Zz4=" alt="Toki Paper Floor Lamp" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/toki-paper-floor-lamp" target="_blank" rel="noopener">Toki Paper Floor Lamp</a></h5>
+            <p class="price">290.00 USD</p>
+            <p class="score">9.4/10 fit</p>
+            <p class="reason">Rice paper and walnut give the soft, diffused glow this style is known for - a signature piece.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/toki-paper-floor-lamp" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article>
+        <article class="card">
+          <a href="http://127.0.0.1:8765/nordhem/product/lunda-floor-lamp" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNMTUwIDcwIEgyNTAgTDI3MCAxNTAgSDEzMCBaIiBmaWxsPSIjZTllMWQzIi8+PHJlY3QgeD0iMTk2IiB5PSIxNTAiIHdpZHRoPSI4IiBoZWlnaHQ9IjE0MCIgZmlsbD0iIzJlMmEyNyIvPjxlbGxpcHNlIGN4PSIyMDAiIGN5PSIyOTUiIHJ4PSI0NSIgcnk9IjkiIGZpbGw9IiMyZTJhMjciLz48L3N2Zz4=" alt="Lunda Floor Lamp" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Nordhem Living</p>
+            <h5><a href="http://127.0.0.1:8765/nordhem/product/lunda-floor-lamp" target="_blank" rel="noopener">Lunda Floor Lamp</a></h5>
+            <p class="price">260.00 USD</p>
+            <p class="score">7.2/10 fit</p>
+            <p class="reason">Clean matte black line and linen shade; a good quieter option, less sculptural than the paper lamp.</p>
+            <a class="link" href="http://127.0.0.1:8765/nordhem/product/lunda-floor-lamp" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Table lamps </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Switches &amp; sockets <span class="req">matte finish matching the room&#x27;s hardware</span></h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div><div class="cat"><h3>Decor &amp; Soft Furnishings</h3><div class="item"><h4>Rug <span class="req">washable or wool, 250 x 350 cm</span></h4><div class="grid">
+        <article class="card">
+          <a href="http://127.0.0.1:8765/oaklinen/products/sen-jute-rug" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNNjAgMjUwIEwxMjAgMTMwIEwzNDAgMTMwIEwyODAgMjUwIFoiIGZpbGw9IiNiZWE1N2QiLz48cGF0aCBkPSJNODUgMjM4IEwxMzIgMTQyIEwzMjIgMTQyIEwyNzUgMjM4IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg4NzY1YSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48L3N2Zz4=" alt="Sen Hand-Woven Jute Rug 200x300" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Oak &amp; Linen Co.</p>
+            <h5><a href="http://127.0.0.1:8765/oaklinen/products/sen-jute-rug" target="_blank" rel="noopener">Sen Hand-Woven Jute Rug 200x300</a></h5>
+            <p class="price">520.00 USD</p>
+            <p class="score">8.7/10 fit</p>
+            <p class="reason">Natural jute in the right 200 x 300 cm size grounds the seating area with organic texture.</p>
+            <a class="link" href="http://127.0.0.1:8765/oaklinen/products/sen-jute-rug" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article>
+        <article class="card">
+          <a href="http://127.0.0.1:8765/nordhem/product/valle-wool-rug" target="_blank" rel="noopener"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQwMCI+PHJlY3Qgd2lkdGg9IjQwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNmMWVjZTQiLz48ZWxsaXBzZSBjeD0iMjAwIiBjeT0iMzIwIiByeD0iMTUwIiByeT0iMTQiIGZpbGw9IiNlMmRhY2QiLz48cGF0aCBkPSJNNjAgMjUwIEwxMjAgMTMwIEwzNDAgMTMwIEwyODAgMjUwIFoiIGZpbGw9IiNlMWQ3YzgiLz48cGF0aCBkPSJNODUgMjM4IEwxMzIgMTQyIEwzMjIgMTQyIEwyNzUgMjM4IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2EyOWE5MCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSIyIDYiLz48L3N2Zz4=" alt="Valle Wool Rug 200x300" loading="lazy"></a>
+          <div class="body">
+            <p class="supplier">Nordhem Living</p>
+            <h5><a href="http://127.0.0.1:8765/nordhem/product/valle-wool-rug" target="_blank" rel="noopener">Valle Wool Rug 200x300</a></h5>
+            <p class="price">840.00 USD</p>
+            <p class="score">8.2/10 fit</p>
+            <p class="reason">Soft ivory wool adds warmth underfoot; lighter colour needs more care in a high-traffic space.</p>
+            <a class="link" href="http://127.0.0.1:8765/nordhem/product/valle-wool-rug" target="_blank" rel="noopener">View on supplier site →</a>
+          </div>
+        </article></div></div><div class="item"><h4>Curtains </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Cushions &amp; throws </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Baskets &amp; storage </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div><div class="item"><h4>Plants </h4><div class="grid"><p class="empty">Not found yet - add a supplier that carries this, or widen its keywords.</p></div></div></div></section>
+</body></html>

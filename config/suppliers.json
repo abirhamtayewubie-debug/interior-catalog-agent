@@ -1,0 +1,8 @@
+{
+  "_help": "type 'shopify': any Shopify store (reads /products.json). type 'jsonld': any shop whose product pages carry schema.org Product data; give its search URL with {query} and a regex that matches product page paths.",
+  "suppliers": [
+    {"name": "Example Shopify Store", "type": "shopify", "base_url": "https://example-furniture-store.com", "currency": "USD", "max_pages": 5},
+    {"name": "Example Retailer", "type": "jsonld", "search_url": "https://www.example-retailer.com/search?q={query}",
+     "product_link_pattern": "^/(p|product|products)/", "currency": "USD", "max_products_per_query": 12}
+  ]
+}

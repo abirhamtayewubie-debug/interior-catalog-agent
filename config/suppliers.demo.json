@@ -1,0 +1,7 @@
+{
+  "suppliers": [
+    {"name": "Oak & Linen Co.", "type": "shopify", "base_url": "http://127.0.0.1:8765/oaklinen", "currency": "USD"},
+    {"name": "Nordhem Living", "type": "jsonld", "search_url": "http://127.0.0.1:8765/nordhem/search?q={query}",
+     "product_link_pattern": "^/nordhem/product/", "currency": "USD"}
+  ]
+}
